@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly SEO Tracker — Rooftop Relief</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,300&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e1117;
+    --card: #161b27;
+    --card2: #1c2233;
+    --border: #252d40;
+    --neon: #39ff14;
+    --neon-dim: rgba(57,255,20,0.07);
+    --neon-mid: rgba(57,255,20,0.15);
+    --amber: #ffb800;
+    --amber-dim: rgba(255,184,0,0.08);
+    --blue: #4d9fff;
+    --blue-dim: rgba(77,159,255,0.08);
+    --red: #ff4455;
+    --red-dim: rgba(255,68,85,0.08);
+    --text: #8896b0;
+    --bright: #d0ddf0;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+  }
+
+  /* TOP BAR */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    height: 56px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-mark {
+    width: 28px; height: 28px;
+    background: var(--neon);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: #000;
+    letter-spacing: -0.5px;
+  }
+
+  .brand-name {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--bright);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .topbar-center {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--neon);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .week-display {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text);
+    letter-spacing: 1px;
+  }
+
+  .save-btn {
+    padding: 6px 16px;
+    background: var(--neon);
+    color: #000;
+    border: none;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+
+  .save-btn:hover { background: #50ff28; }
+
+  /* LAYOUT */
+  .layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    min-height: calc(100vh - 56px);
+  }
+
+  /* NAV */
+  .sidenav {
+    background: var(--card);
+    border-right: 1px solid var(--border);
+    padding: 24px 0;
+    position: sticky;
+    top: 56px;
+    height: calc(100vh - 56px);
+    overflow-y: auto;
+  }
+
+  .nav-section-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: #3a4560;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 16px 20px 8px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-left: 2px solid transparent;
+    text-decoration: none;
+  }
+
+  .nav-item:hover, .nav-item.active {
+    background: var(--neon-dim);
+    border-left-color: var(--neon);
+  }
+
+  .nav-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--border);
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+
+  .nav-item:hover .nav-dot,
+  .nav-item.active .nav-dot { background: var(--neon); box-shadow: 0 0 6px var(--neon); }
+
+  .nav-text {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text);
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+
+  .nav-item:hover .nav-text,
+  .nav-item.active .nav-text { color: var(--neon); }
+
+  /* MAIN */
+  .main { padding: 32px 40px; max-width: 1000px; }
+
+  /* SECTION */
+  .tracker-section {
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tracker-section:last-child { border-bottom: none; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .section-icon {
+    width: 32px; height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--bright);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .section-sub {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: #3a4560;
+    letter-spacing: 1px;
+    margin-left: auto;
+  }
+
+  /* METRICS GRID */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin-bottom: 24px;
+  }
+
+  .metric-box {
+    background: var(--card);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: background 0.2s;
+  }
+
+  .metric-box:hover { background: var(--card2); }
+
+  .metric-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: #3a4560;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .metric-inputs {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .metric-input {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--bright);
+    font-family: var(--mono);
+    font-size: 18px;
+    padding: 4px 8px;
+    width: 80px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .metric-input:focus { border-color: var(--neon); }
+
+  .metric-sep {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: #3a4560;
+  }
+
+  .metric-change {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 2px;
+    background: var(--card2);
+    display: inline-block;
+    min-width: 50px;
+    text-align: center;
+  }
+
+  /* KEYWORD TABLE */
+  .kw-table { width: 100%; border-collapse: collapse; }
+
+  .kw-table thead tr { border-bottom: 1px solid var(--border); }
+
+  .kw-table th {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: #3a4560;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 400;
+  }
+
+  .kw-table tbody tr { border-bottom: 1px solid rgba(37,45,64,0.5); transition: background 0.2s; }
+  .kw-table tbody tr:hover { background: var(--neon-dim); }
+
+  .kw-table td { padding: 10px 12px; }
+
+  .kw-name {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--blue);
+    letter-spacing: 0.3px;
+  }
+
+  .kw-input {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--bright);
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 4px 8px;
+    width: 70px;
+    outline: none;
+    transition: border-color 0.2s;
+    text-align: center;
+  }
+
+  .kw-input:focus { border-color: var(--neon); }
+
+  .pos-change {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 2px;
+    display: inline-block;
+    min-width: 50px;
+    text-align: center;
+  }
+
+  .pos-up { background: var(--neon-mid); color: var(--neon); }
+  .pos-down { background: var(--red-dim); color: var(--red); }
+  .pos-flat { background: var(--card2); color: var(--text); }
+
+  /* CHECKLIST */
+  .checklist-group { margin-bottom: 16px; }
+
+  .checklist-group-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--amber);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    margin-bottom: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-left: 2px solid transparent;
+  }
+
+  .check-row:hover { border-left-color: var(--neon); background: var(--neon-dim); }
+  .check-row.done { opacity: 0.5; border-left-color: var(--neon); background: var(--neon-dim); }
+
+  .check-box {
+    width: 16px; height: 16px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: all 0.2s;
+    font-size: 10px;
+    color: transparent;
+  }
+
+  .check-row.done .check-box {
+    background: var(--neon);
+    border-color: var(--neon);
+    color: #000;
+  }
+
+  .check-text {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.4;
+    flex: 1;
+  }
+
+  .check-row.done .check-text {
+    color: var(--neon);
+    text-decoration: line-through;
+    text-decoration-color: rgba(57,255,20,0.4);
+  }
+
+  .check-tag {
+    font-family: var(--mono);
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 2px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .tag-quick { background: var(--neon-dim); color: var(--neon); border: 1px solid var(--neon-mid); }
+  .tag-content { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(255,184,0,0.2); }
+  .tag-tech { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(77,159,255,0.2); }
+  .tag-agency { background: var(--red-dim); color: var(--red); border: 1px solid rgba(255,68,85,0.2); }
+
+  /* GBP GRID */
+  .gbp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin-bottom: 16px;
+  }
+
+  .gbp-cell {
+    background: var(--card);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .gbp-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: #3a4560;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .gbp-input {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--bright);
+    font-family: var(--mono);
+    font-size: 20px;
+    padding: 4px 8px;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .gbp-input:focus { border-color: var(--neon); }
+
+  /* NOTES */
+  .notes-area {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--bright);
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.7;
+    padding: 16px;
+    width: 100%;
+    resize: vertical;
+    min-height: 100px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .notes-area:focus { border-color: var(--neon); }
+
+  /* AGENCY SCORECARD */
+  .agency-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .agency-cell {
+    background: var(--card);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .agency-q-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--red);
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .agency-textarea {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--bright);
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 8px;
+    width: 100%;
+    resize: none;
+    height: 60px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .agency-textarea:focus { border-color: var(--red); }
+
+  /* VERDICT */
+  .verdict-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    margin-top: 1px;
+  }
+
+  .verdict-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text);
+    letter-spacing: 1px;
+    flex: 1;
+  }
+
+  .verdict-btn {
+    padding: 8px 20px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+  }
+
+  .verdict-yes {
+    background: var(--neon-dim);
+    color: var(--neon);
+    border: 1px solid var(--neon-mid);
+  }
+
+  .verdict-yes:hover, .verdict-yes.selected {
+    background: var(--neon);
+    color: #000;
+  }
+
+  .verdict-no {
+    background: var(--red-dim);
+    color: var(--red);
+    border: 1px solid rgba(255,68,85,0.2);
+  }
+
+  .verdict-no:hover, .verdict-no.selected {
+    background: var(--red);
+    color: #fff;
+  }
+
+  /* BASELINE BAR */
+  .baseline-section {
+    padding: 16px;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    margin-bottom: 24px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .baseline-item { }
+  .baseline-lbl { font-family: var(--mono); font-size: 9px; color: #3a4560; letter-spacing: 2px; margin-bottom: 4px; }
+  .baseline-val { font-family: var(--mono); font-size: 16px; color: var(--text); }
+  .baseline-val.target { color: var(--neon); }
+
+  /* PROGRESS RING (mini) */
+  .week-ring {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+
+  .ring-label { font-family: var(--mono); font-size: 10px; color: var(--text); letter-spacing: 1px; }
+  .ring-count { font-family: var(--mono); font-size: 18px; color: var(--neon); margin-left: auto; }
+  .ring-total { font-family: var(--mono); font-size: 11px; color: #3a4560; }
+
+  /* EXPORT SECTION */
+  .export-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: 48px;
+    background: rgba(14,17,23,0.95);
+    border-top: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    z-index: 50;
+  }
+
+  .export-status { font-family: var(--mono); font-size: 10px; color: var(--neon); letter-spacing: 1px; }
+  .export-status.unsaved { color: var(--amber); }
+
+  .export-actions { display: flex; gap: 8px; }
+
+  .export-btn {
+    padding: 6px 14px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+
+  .export-btn:hover { border-color: var(--neon); color: var(--neon); }
+  .export-btn.primary { background: var(--neon); color: #000; border-color: var(--neon); }
+  .export-btn.primary:hover { background: #50ff28; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-brand">
+    <div class="brand-mark">RR</div>
+    <div class="brand-name">Rooftop Relief</div>
+  </div>
+  <div class="topbar-center">Weekly SEO Tracker</div>
+  <div class="topbar-right">
+    <div class="week-display">Week of: <input type="date" id="weekDate" style="background:var(--bg);border:1px solid var(--border);color:var(--bright);font-family:var(--mono);font-size:11px;padding:2px 6px;outline:none;letter-spacing:1px;"></div>
+    <button class="save-btn" onclick="saveData()">Save Data</button>
+  </div>
+</div>
+
+<div class="layout">
+  <nav class="sidenav">
+    <div class="nav-section-label">Sections</div>
+    <a class="nav-item active" href="#gsc"><div class="nav-dot"></div><span class="nav-text">Search Console</span></a>
+    <a class="nav-item" href="#keywords"><div class="nav-dot"></div><span class="nav-text">Keyword Rankings</span></a>
+    <a class="nav-item" href="#analytics"><div class="nav-dot"></div><span class="nav-text">Analytics</span></a>
+    <a class="nav-item" href="#gbp"><div class="nav-dot"></div><span class="nav-text">Google Business Profile</span></a>
+    <a class="nav-item" href="#actions"><div class="nav-dot"></div><span class="nav-text">Actions Checklist</span></a>
+    <a class="nav-item" href="#agency"><div class="nav-dot"></div><span class="nav-text">Agency Accountability</span></a>
+    <a class="nav-item" href="#notes"><div class="nav-dot"></div><span class="nav-text">Notes</span></a>
+
+    <div class="nav-section-label" style="margin-top:16px;">Baselines</div>
+    <div style="padding:12px 20px;">
+      <div style="font-family:var(--mono);font-size:9px;color:#3a4560;letter-spacing:1px;margin-bottom:4px;">CLICKS/MO BASELINE</div>
+      <div style="font-family:var(--mono);font-size:14px;color:var(--text);">~50</div>
+      <div style="font-family:var(--mono);font-size:9px;color:var(--neon);margin-top:4px;">TARGET: 400</div>
+    </div>
+    <div style="padding:12px 20px;">
+      <div style="font-family:var(--mono);font-size:9px;color:#3a4560;letter-spacing:1px;margin-bottom:4px;">AVG POSITION</div>
+      <div style="font-family:var(--mono);font-size:14px;color:var(--text);">30.5</div>
+      <div style="font-family:var(--mono);font-size:9px;color:var(--neon);margin-top:4px;">TARGET: 12.0</div>
+    </div>
+    <div style="padding:12px 20px;">
+      <div style="font-family:var(--mono);font-size:9px;color:#3a4560;letter-spacing:1px;margin-bottom:4px;">REVIEWS</div>
+      <div style="font-family:var(--mono);font-size:14px;color:var(--text);">95+</div>
+      <div style="font-family:var(--mono);font-size:9px;color:var(--neon);margin-top:4px;">TARGET: 150</div>
+    </div>
+  </nav>
+
+  <div class="main" style="padding-bottom:80px;">
+
+    <!-- GSC -->
+    <div class="tracker-section" id="gsc">
+      <div class="section-header">
+        <div class="section-icon">📊</div>
+        <div class="section-title">Search Console Snapshot</div>
+        <div class="section-sub">GSC > Performance > Last 7 days</div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-box">
+          <div class="metric-label">Total Clicks</div>
+          <div class="metric-inputs">
+            <input class="metric-input" id="clicks-this" type="number" placeholder="—" oninput="calcChange('clicks')">
+            <span class="metric-sep">vs</span>
+            <input class="metric-input" id="clicks-last" type="number" placeholder="—" oninput="calcChange('clicks')">
+          </div>
+          <span class="metric-change" id="clicks-change">—</span>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Impressions</div>
+          <div class="metric-inputs">
+            <input class="metric-input" id="impr-this" type="number" placeholder="—" oninput="calcChange('impr')">
+            <span class="metric-sep">vs</span>
+            <input class="metric-input" id="impr-last" type="number" placeholder="—" oninput="calcChange('impr')">
+          </div>
+          <span class="metric-change" id="impr-change">—</span>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Avg CTR (%)</div>
+          <div class="metric-inputs">
+            <input class="metric-input" id="ctr-this" type="number" step="0.01" placeholder="—" oninput="calcChange('ctr')">
+            <span class="metric-sep">vs</span>
+            <input class="metric-input" id="ctr-last" type="number" step="0.01" placeholder="—" oninput="calcChange('ctr')">
+          </div>
+          <span class="metric-change" id="ctr-change">—</span>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Avg Position</div>
+          <div class="metric-inputs">
+            <input class="metric-input" id="pos-this" type="number" step="0.1" placeholder="—" oninput="calcChange('pos')">
+            <span class="metric-sep">vs</span>
+            <input class="metric-input" id="pos-last" type="number" step="0.1" placeholder="—" oninput="calcChange('pos')">
+          </div>
+          <span class="metric-change" id="pos-change">—</span>
+        </div>
+      </div>
+
+      <div style="font-family:var(--mono);font-size:9px;color:#3a4560;letter-spacing:2px;margin-bottom:8px;">TOP 5 PAGES THIS WEEK</div>
+      <table class="kw-table" id="pagesTable">
+        <thead>
+          <tr>
+            <th>Page</th>
+            <th>Clicks</th>
+            <th>Impressions</th>
+            <th>CTR %</th>
+            <th>Position</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><input style="background:transparent;border:none;border-bottom:1px solid var(--border);color:var(--blue);font-family:var(--mono);font-size:11px;width:200px;outline:none;padding:2px;" placeholder="/page-url"></td><td><input class="kw-input" type="number" placeholder="0"></td><td><input class="kw-input" type="number" placeholder="0"></td><td><input class="kw-input" type="number" step="0.01" placeholder="0.0"></td><td><input class="kw-input" type="number" step="0.1" placeholder="0.0"></td></tr>
+          <tr><td><input style="background:transparent;border:none;border-bottom:1px solid var(--border);color:var(--blue);font-family:var(--mono);font-size:11px;width:200px;outline:none;padding:2px;" placeholder="/page-url"></td><td><input class="kw-input" type="number" placeholder="0"></td><td><input class="kw-input" type="number" placeholder="0"></td><td><input class="kw-input" type="number" step="0.01" placeholder="0.0"></td><td><input class="kw-input" type="number" step="0.1" placeholder="0.0"></td></tr>
+          <tr><td><input style="background:transparent;border:none;border-bottom:1px solid var(--border);color:var(--blue);font-family:var(--mono);font-size:11px;width:200px;outline:none;padding:2px;" placeholder="/page-url"></td><td><input class="kw-input" type="number" placeholder="0"></td><td><input class="kw-input" type="number" placeholder="0"></td><td><input class="kw-input" type="number" step="0.01" placeholder="0.0"></td><td><input class="kw-input" type="number" step="0.1" placeholder="0.0"></td></tr>
+          <tr><td><input style="background:transparent;border:none;border-bottom:1px solid var(--border);color:var(--blue);font-family:var(--mono);font-size:11px;width:200px;outline:none;padding:2px;" placeholder="/page-url"></td><td><input class="kw-input" type="number" placeholder="0"></td><td><input class="kw-input" type="number" placeholder="0"></td><td><input class="kw-input" type="number" step="0.01" placeholder="0.0"></td><td><input class="kw-input" type="number" step="0.1" placeholder="0.0"></td></tr>
+          <tr><td><input style="background:transparent;border:none;border-bottom:1px solid var(--border);color:var(--blue);font-family:var(--mono);font-size:11px;width:200px;outline:none;padding:2px;" placeholder="/page-url"></td><td><input class="kw-input" type="number" placeholder="0"></td><td><input class="kw-input" type="number" placeholder="0"></td><td><input class="kw-input" type="number" step="0.01" placeholder="0.0"></td><td><input class="kw-input" type="number" step="0.1" placeholder="0.0"></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- KEYWORD RANKINGS -->
+    <div class="tracker-section" id="keywords">
+      <div class="section-header">
+        <div class="section-icon">🎯</div>
+        <div class="section-title">Keyword Rankings Tracker</div>
+        <div class="section-sub">Enter positions from GSC</div>
+      </div>
+
+      <table class="kw-table">
+        <thead>
+          <tr>
+            <th>Keyword</th>
+            <th>This Week</th>
+            <th>Last Week</th>
+            <th>Change</th>
+            <th>Target</th>
+            <th>Priority</th>
+          </tr>
+        </thead>
+        <tbody id="kwBody">
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ANALYTICS -->
+    <div class="tracker-section" id="analytics">
+      <div class="section-header">
+        <div class="section-icon">📈</div>
+        <div class="section-title">Analytics Snapshot</div>
+        <div class="section-sub">GA4 > Last 7 days</div>
+      </div>
+
+      <div class="metrics-grid" style="grid-template-columns:repeat(4,1fr)">
+        <div class="metric-box">
+          <div class="metric-label">Organic Sessions</div>
+          <div class="metric-inputs">
+            <input class="metric-input" id="sess-this" type="number" placeholder="—" oninput="calcChange('sess')">
+            <span class="metric-sep">vs</span>
+            <input class="metric-input" id="sess-last" type="number" placeholder="—" oninput="calcChange('sess')">
+          </div>
+          <span class="metric-change" id="sess-change">—</span>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Leads / Form Fills</div>
+          <div class="metric-inputs">
+            <input class="metric-input" id="leads-this" type="number" placeholder="—" oninput="calcChange('leads')">
+            <span class="metric-sep">vs</span>
+            <input class="metric-input" id="leads-last" type="number" placeholder="—" oninput="calcChange('leads')">
+          </div>
+          <span class="metric-change" id="leads-change">—</span>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Click-to-Call Events</div>
+          <div class="metric-inputs">
+            <input class="metric-input" id="calls-this" type="number" placeholder="—" oninput="calcChange('calls')">
+            <span class="metric-sep">vs</span>
+            <input class="metric-input" id="calls-last" type="number" placeholder="—" oninput="calcChange('calls')">
+          </div>
+          <span class="metric-change" id="calls-change">—</span>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Org. Conv. Rate %</div>
+          <div class="metric-inputs">
+            <input class="metric-input" id="conv-this" type="number" step="0.01" placeholder="—" oninput="calcChange('conv')">
+            <span class="metric-sep">vs</span>
+            <input class="metric-input" id="conv-last" type="number" step="0.01" placeholder="—" oninput="calcChange('conv')">
+          </div>
+          <span class="metric-change" id="conv-change">—</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- GBP -->
+    <div class="tracker-section" id="gbp">
+      <div class="section-header">
+        <div class="section-icon">📍</div>
+        <div class="section-title">Google Business Profile</div>
+        <div class="section-sub">GBP Insights this week</div>
+      </div>
+
+      <div class="gbp-grid">
+        <div class="gbp-cell">
+          <div class="gbp-label">New Reviews</div>
+          <input class="gbp-input" type="number" placeholder="0" min="0">
+        </div>
+        <div class="gbp-cell">
+          <div class="gbp-label">Current Rating</div>
+          <input class="gbp-input" type="number" step="0.1" placeholder="4.9" min="1" max="5">
+        </div>
+        <div class="gbp-cell">
+          <div class="gbp-label">Total Reviews</div>
+          <input class="gbp-input" type="number" placeholder="95" min="0">
+        </div>
+        <div class="gbp-cell">
+          <div class="gbp-label">Profile Views</div>
+          <input class="gbp-input" type="number" placeholder="0" min="0">
+        </div>
+        <div class="gbp-cell">
+          <div class="gbp-label">Direction Requests</div>
+          <input class="gbp-input" type="number" placeholder="0" min="0">
+        </div>
+        <div class="gbp-cell">
+          <div class="gbp-label">Calls from GBP</div>
+          <input class="gbp-input" type="number" placeholder="0" min="0">
+        </div>
+      </div>
+    </div>
+
+    <!-- CHECKLIST -->
+    <div class="tracker-section" id="actions">
+      <div class="section-header">
+        <div class="section-icon">✅</div>
+        <div class="section-title">Actions Checklist</div>
+        <div class="section-sub" id="checkCount">0 / 18 done</div>
+      </div>
+
+      <div class="week-ring">
+        <div class="ring-label">PROGRESS THIS WEEK</div>
+        <div style="flex:1;height:4px;background:var(--border);border-radius:2px;overflow:hidden;"><div id="progressBar" style="height:100%;width:0%;background:var(--neon);transition:width 0.4s ease;border-radius:2px;"></div></div>
+        <div class="ring-count" id="doneCount">0</div>
+        <div class="ring-total">/ 18</div>
+      </div>
+
+      <div class="checklist-group">
+        <div class="checklist-group-label">Week 1 — Quick Wins</div>
+        <div class="check-row" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Fix OG meta tags (30 min) — social sharing is currently broken</div><span class="check-tag tag-tech">TECH</span></div>
+        <div class="check-row" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Add lazy-loading to all images — estimated LCP improvement from 4.5s → 3.0s</div><span class="check-tag tag-tech">TECH</span></div>
+        <div class="check-row" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Defer/async 6 render-blocking scripts — reduces INP from 425ms → sub-200ms</div><span class="check-tag tag-tech">TECH</span></div>
+        <div class="check-row" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Write unique meta descriptions for all 15–20 pages (155 chars, keyword-targeted)</div><span class="check-tag tag-content">CONTENT</span></div>
+        <div class="check-row" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Add width/height attributes to all images — fixes CLS from 0.20 → below 0.10</div><span class="check-tag tag-tech">TECH</span></div>
+        <div class="check-row" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Request 10 Google reviews from recent customers (direct link text)</div><span class="check-tag tag-quick">QUICK WIN</span></div>
+      </div>
+
+      <div class="checklist-group">
+        <div class="checklist-group-label">Week 2–3 — Content</div>
+        <div class="check-row" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Fix 7 duplicate URL conflicts — add canonical tags or 301 redirects</div><span class="check-tag tag-tech">TECH</span></div>
+        <div class="check-row" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Rewrite /emergency-roof-repair title: "Emergency Roof Repair Cincinnati | 24/7 | Rooftop Relief"</div><span class="check-tag tag-quick">QUICK WIN</span></div>
+        <div class="check-row" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Rewrite /emergency-roof-repair page — 800+ words, local focus, process, FAQ with schema</div><span class="check-tag tag-content">CONTENT</span></div>
+        <div class="check-row" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Rewrite /roof-repair — 800+ words, repair vs. replacement guide, technical depth</div><span class="check-tag tag-content">CONTENT</span></div>
+        <div class="check-row" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Add FAQPage schema to top 5 service pages (5–8 Q&As each)</div><span class="check-tag tag-tech">TECH</span></div>
+        <div class="check-row" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Add owner/founder bio to /about-us with photo, credentials, and origin story</div><span class="check-tag tag-content">CONTENT</span></div>
+      </div>
+
+      <div class="checklist-group">
+        <div class="checklist-group-label">Month 2–3 — Authority</div>
+        <div class="check-row" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Fix NAP inconsistency — update old "Morrow, OH" address across all directories</div><span class="check-tag tag-quick">CRITICAL</span></div>
+        <div class="check-row" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Expand /service-areas/blue-ash-oh-roofer to 700+ words (position 21.3 → page 1)</div><span class="check-tag tag-content">CONTENT</span></div>
+        <div class="check-row" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Build 3 case studies: before/after photos, problem/solution, customer quote, schema</div><span class="check-tag tag-content">CONTENT</span></div>
+        <div class="check-row" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Submit to BBB, Angi, Houzz, Nextdoor, Chamber of Commerce</div><span class="check-tag tag-quick">AUTHORITY</span></div>
+        <div class="check-row" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Publish first blog post: "How Much Does Roof Replacement Cost in Cincinnati? (2026)"</div><span class="check-tag tag-content">CONTENT</span></div>
+        <div class="check-row" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Add testimonials to every service page (2–3 relevant reviews per page)</div><span class="check-tag tag-content">CONTENT</span></div>
+      </div>
+    </div>
+
+    <!-- AGENCY -->
+    <div class="tracker-section" id="agency">
+      <div class="section-header">
+        <div class="section-icon">💰</div>
+        <div class="section-title">Agency Accountability — $4k/Month</div>
+        <div class="section-sub">Fill monthly</div>
+      </div>
+
+      <div class="agency-grid">
+        <div class="agency-cell">
+          <div class="agency-q-label">What did the agency do this month?</div>
+          <textarea class="agency-textarea" placeholder="List specific actions taken..."></textarea>
+        </div>
+        <div class="agency-cell">
+          <div class="agency-q-label">What rankings changed? (with data)</div>
+          <textarea class="agency-textarea" placeholder="Keyword → old position → new position..."></textarea>
+        </div>
+        <div class="agency-cell">
+          <div class="agency-q-label">What content was published? (URLs)</div>
+          <textarea class="agency-textarea" placeholder="List URLs of published/updated pages..."></textarea>
+        </div>
+        <div class="agency-cell">
+          <div class="agency-q-label">What backlinks were earned? (with sources)</div>
+          <textarea class="agency-textarea" placeholder="Domain · URL · DA score..."></textarea>
+        </div>
+      </div>
+      <div class="verdict-row">
+        <div class="verdict-label">IS THE $4,000/MONTH SPEND JUSTIFIED THIS MONTH?</div>
+        <button class="verdict-btn verdict-yes" onclick="setVerdict(this, true)">YES</button>
+        <button class="verdict-btn verdict-no" onclick="setVerdict(this, false)">NO</button>
+      </div>
+    </div>
+
+    <!-- NOTES -->
+    <div class="tracker-section" id="notes">
+      <div class="section-header">
+        <div class="section-icon">📝</div>
+        <div class="section-title">Notes & Observations</div>
+      </div>
+      <textarea class="notes-area" rows="6" placeholder="— Ranking changes noticed this week&#10;— New competitor activity&#10;— Issues encountered&#10;— Ideas for next week..."></textarea>
+
+      <div style="margin-top:16px;font-family:var(--mono);font-size:9px;color:#3a4560;letter-spacing:2px;margin-bottom:8px;">PLANNED FOR NEXT WEEK</div>
+      <textarea class="notes-area" rows="4" placeholder="— Next week's priority tasks..."></textarea>
+    </div>
+
+  </div>
+</div>
+
+<div class="export-bar">
+  <div class="export-status unsaved" id="saveStatus">● UNSAVED CHANGES</div>
+  <div class="export-actions">
+    <button class="export-btn" onclick="window.print()">Print Report</button>
+    <button class="export-btn primary" onclick="saveData()">Save to LocalStorage</button>
+  </div>
+</div>
+
+<script>
+// Keywords to track
+const keywords = [
+  {kw:'rooftop relief (brand)', last:2.39, target:1, priority:'MAINTAIN'},
+  {kw:'roof replacement loveland ohio', last:8.6, target:3, priority:'CRITICAL'},
+  {kw:'roofing company loveland ohio', last:12.6, target:3, priority:'CRITICAL'},
+  {kw:'emergency roof repair cincinnati', last:9.09, target:5, priority:'CRITICAL'},
+  {kw:'ice dam removal cincinnati', last:9.48, target:5, priority:'HIGH'},
+  {kw:'ice dam removal near me', last:12.79, target:5, priority:'HIGH'},
+  {kw:'roof replacement cincinnati', last:51.15, target:10, priority:'HIGH'},
+  {kw:'soffit and fascia repair', last:41.78, target:15, priority:'MEDIUM'},
+  {kw:'roof repair loveland ohio', last:4.68, target:5, priority:'HIGH'},
+  {kw:'commercial roofing cincinnati', last:35.02, target:15, priority:'MEDIUM'},
+  {kw:'service area: blue ash', last:21.3, target:8, priority:'HIGH'},
+  {kw:'service area: milford ohio', last:29.1, target:10, priority:'MEDIUM'},
+  {kw:'service area: cincinnati', last:25.95, target:8, priority:'HIGH'},
+];
+
+// Build keyword table
+const tbody = document.getElementById('kwBody');
+keywords.forEach((k, i) => {
+  const tr = document.createElement('tr');
+  const priorityColors = {CRITICAL:'var(--red)',HIGH:'var(--amber)',MEDIUM:'var(--blue)',MAINTAIN:'var(--neon)'};
+  const pColor = priorityColors[k.priority] || 'var(--text)';
+  tr.innerHTML = `
+    <td class="kw-name">${k.kw}</td>
+    <td><input class="kw-input" id="kw-this-${i}" type="number" step="0.1" placeholder="${k.last}" oninput="calcKwChange(${i}, ${k.last})"></td>
+    <td><span style="font-family:var(--mono);font-size:12px;color:var(--text);">${k.last}</span></td>
+    <td><span class="pos-change pos-flat" id="kw-change-${i}">—</span></td>
+    <td><span style="font-family:var(--mono);font-size:11px;color:var(--neon);">${k.target}</span></td>
+    <td><span style="font-family:var(--mono);font-size:9px;color:${pColor};padding:2px 6px;background:rgba(0,0,0,0.2);border-radius:2px;">${k.priority}</span></td>
+  `;
+  tbody.appendChild(tr);
+});
+
+function calcKwChange(i, last) {
+  const input = document.getElementById(`kw-this-${i}`);
+  const change = document.getElementById(`kw-change-${i}`);
+  const val = parseFloat(input.value);
+  if (isNaN(val)) { change.textContent = '—'; change.className = 'pos-change pos-flat'; return; }
+  const diff = last - val; // positive = improved (lower position = better)
+  if (diff > 0) {
+    change.textContent = `↑ +${diff.toFixed(1)}`;
+    change.className = 'pos-change pos-up';
+  } else if (diff < 0) {
+    change.textContent = `↓ ${diff.toFixed(1)}`;
+    change.className = 'pos-change pos-down';
+  } else {
+    change.textContent = '=';
+    change.className = 'pos-change pos-flat';
+  }
+}
+
+function calcChange(key) {
+  const thisV = parseFloat(document.getElementById(`${key}-this`)?.value);
+  const lastV = parseFloat(document.getElementById(`${key}-last`)?.value);
+  const changeEl = document.getElementById(`${key}-change`);
+  if (!changeEl || isNaN(thisV) || isNaN(lastV) || lastV === 0) {
+    if (changeEl) changeEl.textContent = '—';
+    return;
+  }
+  // For position, lower is better
+  const isPosition = key === 'pos';
+  const pct = ((thisV - lastV) / lastV) * 100;
+  const isGood = isPosition ? pct < 0 : pct > 0;
+  const sign = pct > 0 ? '+' : '';
+  changeEl.textContent = `${sign}${pct.toFixed(1)}%`;
+  changeEl.style.color = isGood ? 'var(--neon)' : 'var(--red)';
+  changeEl.style.background = isGood ? 'var(--neon-dim)' : 'var(--red-dim)';
+  setUnsaved();
+}
+
+let totalChecks = 0;
+let doneChecks = 0;
+
+function initChecks() {
+  totalChecks = document.querySelectorAll('.check-row').length;
+  updateProgress();
+}
+
+function toggleCheck(row) {
+  row.classList.toggle('done');
+  doneChecks = document.querySelectorAll('.check-row.done').length;
+  updateProgress();
+  setUnsaved();
+}
+
+function updateProgress() {
+  const total = document.querySelectorAll('.check-row').length;
+  const done = document.querySelectorAll('.check-row.done').length;
+  document.getElementById('checkCount').textContent = `${done} / ${total} done`;
+  document.getElementById('doneCount').textContent = done;
+  document.getElementById('progressBar').style.width = (done / total * 100) + '%';
+}
+
+function setVerdict(btn, isYes) {
+  document.querySelectorAll('.verdict-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  setUnsaved();
+}
+
+// Nav active state
+window.addEventListener('scroll', () => {
+  const sections = document.querySelectorAll('.tracker-section');
+  const navItems = document.querySelectorAll('.nav-item');
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) current = s.id;
+  });
+  navItems.forEach(item => {
+    item.classList.toggle('active', item.getAttribute('href') === '#' + current);
+  });
+});
+
+function setUnsaved() {
+  const el = document.getElementById('saveStatus');
+  el.textContent = '● UNSAVED CHANGES';
+  el.classList.add('unsaved');
+  el.style.color = 'var(--amber)';
+}
+
+function saveData() {
+  // Save all inputs to localStorage
+  const data = {};
+  document.querySelectorAll('input, textarea').forEach((el, i) => {
+    data[`field_${i}`] = el.value;
+  });
+  data.checks = Array.from(document.querySelectorAll('.check-row')).map(r => r.classList.contains('done'));
+  localStorage.setItem('rooftop-weekly-tracker', JSON.stringify(data));
+  const el = document.getElementById('saveStatus');
+  el.textContent = '✓ SAVED';
+  el.style.color = 'var(--neon)';
+  setTimeout(() => { el.textContent = '● ALL SAVED'; }, 1500);
+}
+
+function loadData() {
+  const saved = localStorage.getItem('rooftop-weekly-tracker');
+  if (!saved) return;
+  try {
+    const data = JSON.parse(saved);
+    const inputs = document.querySelectorAll('input, textarea');
+    inputs.forEach((el, i) => {
+      if (data[`field_${i}`] !== undefined) el.value = data[`field_${i}`];
+    });
+    if (data.checks) {
+      document.querySelectorAll('.check-row').forEach((r, i) => {
+        if (data.checks[i]) r.classList.add('done');
+      });
+    }
+    updateProgress();
+  } catch(e) {}
+}
+
+// Set today's date
+document.getElementById('weekDate').value = new Date().toISOString().split('T')[0];
+
+// All inputs mark unsaved
+document.querySelectorAll('input, textarea').forEach(el => {
+  el.addEventListener('input', setUnsaved);
+});
+
+loadData();
+updateProgress();
+</script>
+</body>
+</html>

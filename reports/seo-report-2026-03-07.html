@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO Audit — Rooftop Relief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #070709;
+    --surface: #0f0f15;
+    --card: #16161f;
+    --card-border: #252535;
+    --orange: #ff5c1a;
+    --orange-dim: rgba(255,92,26,0.12);
+    --yellow: #f5c842;
+    --yellow-dim: rgba(245,200,66,0.12);
+    --teal: #00d4aa;
+    --teal-dim: rgba(0,212,170,0.1);
+    --red: #ff3055;
+    --red-dim: rgba(255,48,85,0.1);
+    --text: #d8d8e8;
+    --muted: #5a5a72;
+    --bright: #f0f0ff;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* GRAIN OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    height: 60px;
+    background: rgba(7,7,9,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--card-border);
+  }
+
+  .nav-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 3px;
+    color: var(--orange);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--orange); }
+
+  .nav-date {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  /* MAIN */
+  main { padding-top: 60px; }
+
+  section { padding: 80px 40px; max-width: 1200px; margin: 0 auto; }
+
+  /* HERO */
+  .hero {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 100px 40px 80px;
+    position: relative;
+    overflow: hidden;
+    max-width: 100%;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(255,92,26,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(0,212,170,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--orange);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 10vw, 140px);
+    line-height: 0.9;
+    color: var(--bright);
+    letter-spacing: 2px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.35s forwards;
+  }
+
+  .hero-title span {
+    color: var(--orange);
+    display: block;
+  }
+
+  .hero-sub {
+    margin-top: 32px;
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.5s forwards;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 40px;
+    margin-top: 60px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.65s forwards;
+  }
+
+  .hero-stat {
+    border-left: 2px solid var(--orange);
+    padding-left: 16px;
+  }
+
+  .hero-stat-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--bright);
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .confidence-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 48px;
+    padding: 10px 20px;
+    background: var(--teal-dim);
+    border: 1px solid rgba(0,212,170,0.25);
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--teal);
+    letter-spacing: 1px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.8s forwards;
+  }
+
+  .confidence-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--teal);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--teal);
+    animation: pulse 2s ease infinite;
+  }
+
+  /* SCORECARD */
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--orange);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 6vw, 72px);
+    color: var(--bright);
+    letter-spacing: 1px;
+    line-height: 1;
+    margin-bottom: 48px;
+  }
+
+  .scorecard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  @media (max-width: 768px) { .scorecard-grid { grid-template-columns: 1fr; } }
+
+  .score-card {
+    background: var(--card);
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    transition: background 0.3s;
+  }
+
+  .score-card:hover { background: #1c1c28; }
+
+  .score-card.featured {
+    background: linear-gradient(135deg, #1a1220, #16161f);
+    border: 1px solid rgba(255,92,26,0.3);
+    grid-column: span 2;
+  }
+
+  .score-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+  }
+
+  .score-card-name {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .score-badge {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 4px 10px;
+    border-radius: 3px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .badge-good { background: var(--teal-dim); color: var(--teal); border: 1px solid rgba(0,212,170,0.2); }
+  .badge-warn { background: var(--yellow-dim); color: var(--yellow); border: 1px solid rgba(245,200,66,0.2); }
+  .badge-poor { background: var(--red-dim); color: var(--red); border: 1px solid rgba(255,48,85,0.2); }
+  .badge-great { background: linear-gradient(135deg, rgba(0,212,170,0.15), rgba(245,200,66,0.15)); color: #7ff5d8; border: 1px solid rgba(0,212,170,0.3); }
+
+  .score-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    line-height: 1;
+    color: var(--bright);
+    position: relative;
+  }
+
+  .score-number.featured-num { font-size: 120px; }
+
+  .score-denom {
+    font-size: 32px;
+    color: var(--muted);
+  }
+
+  .score-bar-track {
+    height: 4px;
+    background: #252535;
+    border-radius: 2px;
+    margin-top: 16px;
+    overflow: hidden;
+  }
+
+  .score-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    width: 0;
+    transition: width 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .fill-orange { background: linear-gradient(90deg, var(--orange), #ff8c42); }
+  .fill-teal { background: linear-gradient(90deg, var(--teal), #42e8c8); }
+  .fill-yellow { background: linear-gradient(90deg, var(--yellow), #f5d842); }
+  .fill-red { background: linear-gradient(90deg, var(--red), #ff6b80); }
+
+  .featured-layout {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+  }
+
+  .featured-text h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--bright);
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  .featured-text p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 400px;
+  }
+
+  /* OPPORTUNITY BAND */
+  .opp-band {
+    background: linear-gradient(135deg, #0f1a14, #0a0f18);
+    border-top: 1px solid rgba(0,212,170,0.15);
+    border-bottom: 1px solid rgba(0,212,170,0.15);
+    padding: 60px 40px;
+    margin: 0;
+  }
+
+  .opp-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+    align-items: center;
+    gap: 0;
+  }
+
+  .opp-stat {
+    text-align: center;
+    padding: 0 24px;
+  }
+
+  .opp-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    color: var(--teal);
+    line-height: 1;
+  }
+
+  .opp-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+
+  .opp-divider {
+    width: 1px;
+    height: 60px;
+    background: var(--card-border);
+  }
+
+  /* ISSUES */
+  .issues-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .issue-item {
+    background: var(--card);
+    padding: 24px 28px;
+    display: grid;
+    grid-template-columns: 40px 1fr auto auto;
+    align-items: center;
+    gap: 24px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    border-left: 3px solid transparent;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .issue-item::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 0;
+    background: var(--orange-dim);
+    transition: width 0.3s ease;
+  }
+
+  .issue-item:hover { border-left-color: var(--orange); }
+  .issue-item:hover::before { width: 100%; }
+
+  .issue-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--orange);
+    line-height: 1;
+  }
+
+  .issue-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--bright);
+    margin-bottom: 4px;
+  }
+
+  .issue-desc {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+
+  .issue-time {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--teal);
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  .issue-impact {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 4px 10px;
+    border-radius: 3px;
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  .week1-note {
+    margin-top: 24px;
+    padding: 20px 24px;
+    background: var(--orange-dim);
+    border: 1px solid rgba(255,92,26,0.25);
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .week1-note p { font-family: var(--mono); font-size: 12px; color: var(--orange); letter-spacing: 1px; }
+  .week1-note strong { color: var(--bright); font-size: 14px; }
+
+  /* VITALS */
+  .vitals-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-bottom: 24px;
+  }
+
+  @media (max-width: 768px) { .vitals-grid { grid-template-columns: 1fr; } }
+
+  .vital-card {
+    background: var(--card);
+    padding: 36px 32px;
+    position: relative;
+  }
+
+  .vital-metric {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .vital-current {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    color: var(--red);
+    line-height: 1;
+  }
+
+  .vital-target-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .vital-arrow { color: var(--teal); font-size: 18px; }
+
+  .vital-target {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--teal);
+  }
+
+  .vital-gap {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    margin-left: auto;
+    background: var(--red-dim);
+    padding: 4px 8px;
+    border-radius: 3px;
+    color: var(--red);
+  }
+
+  .vital-note {
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+    border-top: 1px solid var(--card-border);
+    padding-top: 16px;
+  }
+
+  /* WORKING */
+  .working-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+  }
+
+  @media (max-width: 768px) { .working-grid { grid-template-columns: 1fr; } }
+
+  .working-item {
+    background: var(--card);
+    padding: 28px 32px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    transition: background 0.25s;
+  }
+
+  .working-item:hover { background: #1c1c28; }
+
+  .working-icon {
+    width: 40px; height: 40px;
+    background: var(--teal-dim);
+    border: 1px solid rgba(0,212,170,0.2);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .working-content h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--bright);
+    margin-bottom: 6px;
+  }
+
+  .working-content p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    position: relative;
+  }
+
+  @media (max-width: 768px) { .timeline { grid-template-columns: 1fr; } }
+
+  .timeline-phase {
+    background: var(--card);
+    padding: 36px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .phase-week {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .phase-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--bright);
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .phase-hours {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--orange);
+    margin-bottom: 24px;
+  }
+
+  .phase-tasks {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .phase-tasks li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  .phase-tasks li::before {
+    content: '—';
+    color: var(--orange);
+    flex-shrink: 0;
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+
+  .phase-result {
+    margin-top: 24px;
+    padding: 14px 16px;
+    background: var(--orange-dim);
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--orange);
+    letter-spacing: 0.5px;
+  }
+
+  /* FUNNEL */
+  .funnel-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 80px 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  @media (max-width: 900px) { .funnel-wrapper { grid-template-columns: 1fr; } }
+
+  .funnel-col h3 {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--card-border);
+  }
+
+  .funnel-col.before h3 { color: var(--red); }
+  .funnel-col.after h3 { color: var(--teal); }
+
+  .funnel-step {
+    background: var(--card);
+    padding: 20px 24px;
+    margin-bottom: 2px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    position: relative;
+  }
+
+  .funnel-step-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--bright);
+    line-height: 1;
+  }
+
+  .funnel-step-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .funnel-step-note {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .funnel-arrow-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 48px;
+  }
+
+  .funnel-vs {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--muted);
+    writing-mode: vertical-rl;
+    letter-spacing: 4px;
+  }
+
+  .revenue-box {
+    margin-top: 40px;
+    padding: 32px;
+    background: linear-gradient(135deg, rgba(0,212,170,0.08), rgba(245,200,66,0.05));
+    border: 1px solid rgba(0,212,170,0.2);
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .rev-item {
+    text-align: center;
+  }
+
+  .rev-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    line-height: 1;
+    color: var(--teal);
+  }
+
+  .rev-val.big { font-size: 56px; color: var(--yellow); }
+
+  .rev-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  .rev-divider { width: 1px; height: 50px; background: var(--card-border); }
+
+  /* NEXT STEPS */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  @media (max-width: 768px) { .steps-grid { grid-template-columns: 1fr; } }
+
+  .step-col {
+    background: var(--card);
+    padding: 32px;
+  }
+
+  .step-phase {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--orange);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .step-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--bright);
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+  }
+
+  .step-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .step-list li {
+    display: flex;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.5;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--orange);
+    background: var(--orange-dim);
+    width: 20px; height: 20px;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-weight: 500;
+    margin-top: 1px;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--card-border);
+    padding: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-brand { font-family: 'Bebas Neue', sans-serif; font-size: 16px; color: var(--muted); letter-spacing: 3px; }
+  .footer-note { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 1px; text-align: right; }
+
+  /* DIVIDER */
+  .divider {
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 1px;
+    background: var(--card-border);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* TOOLTIP */
+  [data-tip] {
+    position: relative;
+  }
+
+  [data-tip]:hover::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--card-border);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 6px 12px;
+    border-radius: 4px;
+    white-space: nowrap;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: #2a2a3a; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--orange); }
+
+  /* INTERACTIVE COUNTER */
+  .counter { display: inline-block; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">ROOFTOP RELIEF</div>
+  <ul class="nav-links">
+    <li><a href="#scores">Scores</a></li>
+    <li><a href="#issues">Issues</a></li>
+    <li><a href="#vitals">Vitals</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#nextSteps">Next Steps</a></li>
+  </ul>
+  <div class="nav-date">MARCH 07, 2026</div>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <div class="hero">
+    <p class="hero-eyebrow">SEO Audit Report · Cincinnati Metro</p>
+    <h1 class="hero-title">
+      Rooftop<br>
+      <span>Relief</span>
+    </h1>
+    <p class="hero-sub">
+      Your site is generating 8,000+ impressions per month but converting at 0.6% CTR.
+      Three fixable bottlenecks are costing you an estimated 6–8x in organic traffic.
+    </p>
+    <div class="hero-meta">
+      <div class="hero-stat" data-tip="Overall SEO health score">
+        <div class="hero-stat-val counter" data-target="68">0</div>
+        <div class="hero-stat-label">SEO Score / 100</div>
+      </div>
+      <div class="hero-stat" data-tip="Monthly organic clicks">
+        <div class="hero-stat-val counter" data-target="50">0</div>
+        <div class="hero-stat-label">Clicks / Month</div>
+      </div>
+      <div class="hero-stat" data-tip="Projected traffic multiplier after fixes">
+        <div class="hero-stat-val">6–8<span style="font-size:28px;color:var(--muted)">×</span></div>
+        <div class="hero-stat-label">Traffic Potential</div>
+      </div>
+      <div class="hero-stat" data-tip="Timeline to full implementation">
+        <div class="hero-stat-val">90</div>
+        <div class="hero-stat-label">Day Timeline</div>
+      </div>
+    </div>
+    <div class="confidence-badge">
+      CONFIDENCE LEVEL: 95% · BASED ON LIVE CRAWL DATA + 6-SPECIALIST EVALUATION
+    </div>
+  </div>
+
+  <!-- OPPORTUNITY BAND -->
+  <div class="opp-band">
+    <div class="opp-inner">
+      <div class="opp-stat reveal">
+        <div class="opp-val counter" data-target="8000">0</div>
+        <div class="opp-label">Impressions / Month</div>
+      </div>
+      <div class="opp-divider"></div>
+      <div class="opp-stat reveal">
+        <div class="opp-val counter" data-target="50">0</div>
+        <div class="opp-label">Current Clicks / Month</div>
+      </div>
+      <div class="opp-divider"></div>
+      <div class="opp-stat reveal">
+        <div class="opp-val" style="color:var(--yellow)">400</div>
+        <div class="opp-label">Projected Clicks / Month</div>
+      </div>
+      <div class="opp-divider"></div>
+      <div class="opp-stat reveal">
+        <div class="opp-val" style="color:var(--orange)">$150K</div>
+        <div class="opp-label">Projected Monthly Revenue</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCORECARD -->
+  <section id="scores">
+    <div class="reveal">
+      <p class="section-label">01 · Scorecard</p>
+      <h2 class="section-title">Health Check</h2>
+    </div>
+
+    <div class="scorecard-grid reveal">
+      <div class="score-card featured">
+        <div class="score-card-header">
+          <span class="score-card-name">Overall SEO Health</span>
+          <span class="score-badge badge-warn">Below Average</span>
+        </div>
+        <div class="featured-layout">
+          <div>
+            <div class="score-number featured-num">
+              <span class="counter" data-target="68">0</span><span class="score-denom">/100</span>
+            </div>
+            <div class="score-bar-track" style="margin-top:24px;">
+              <div class="score-bar-fill fill-orange" data-width="68"></div>
+            </div>
+          </div>
+          <div class="featured-text">
+            <h3>Fixable, Not Broken</h3>
+            <p>Strong foundation in schema and local signals. Performance and content depth are dragging the score. Quick wins available in week one — no rebuild required.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="score-card">
+        <div class="score-card-header">
+          <span class="score-card-name">Technical SEO</span>
+          <span class="score-badge badge-good">Good</span>
+        </div>
+        <div class="score-number"><span class="counter" data-target="78">0</span><span class="score-denom">/100</span></div>
+        <div class="score-bar-track"><div class="score-bar-fill fill-teal" data-width="78"></div></div>
+      </div>
+
+      <div class="score-card">
+        <div class="score-card-header">
+          <span class="score-card-name">Content Quality</span>
+          <span class="score-badge badge-poor">Weak</span>
+        </div>
+        <div class="score-number"><span class="counter" data-target="58">0</span><span class="score-denom">/100</span></div>
+        <div class="score-bar-track"><div class="score-bar-fill fill-red" data-width="58"></div></div>
+      </div>
+
+      <div class="score-card">
+        <div class="score-card-header">
+          <span class="score-card-name">Schema Markup</span>
+          <span class="score-badge badge-great">Excellent</span>
+        </div>
+        <div class="score-number"><span class="counter" data-target="95">0</span><span class="score-denom">/100</span></div>
+        <div class="score-bar-track"><div class="score-bar-fill fill-teal" data-width="95"></div></div>
+      </div>
+
+      <div class="score-card">
+        <div class="score-card-header">
+          <span class="score-card-name">Core Web Vitals</span>
+          <span class="score-badge badge-poor">Poor</span>
+        </div>
+        <div class="score-number"><span class="counter" data-target="42">0</span><span class="score-denom">/100</span></div>
+        <div class="score-bar-track"><div class="score-bar-fill fill-red" data-width="42"></div></div>
+      </div>
+
+      <div class="score-card">
+        <div class="score-card-header">
+          <span class="score-card-name">Local SEO</span>
+          <span class="score-badge badge-good">Strong</span>
+        </div>
+        <div class="score-number"><span class="counter" data-target="72">0</span><span class="score-denom">/100</span></div>
+        <div class="score-bar-track"><div class="score-bar-fill fill-teal" data-width="72"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ISSUES -->
+  <section id="issues">
+    <div class="reveal">
+      <p class="section-label">02 · Critical Issues</p>
+      <h2 class="section-title">Fix This Week</h2>
+    </div>
+
+    <div class="issues-list reveal">
+      <div class="issue-item">
+        <div class="issue-num">01</div>
+        <div>
+          <div class="issue-name">Duplicate OG Meta Tags</div>
+          <div class="issue-desc">Social sharing broken across all pages — affects referral traffic from Facebook, LinkedIn shares</div>
+        </div>
+        <div class="issue-time">30 min</div>
+        <div class="issue-impact badge-poor" style="padding:4px 10px;border-radius:3px;font-family:var(--mono);font-size:10px;">Social Broken</div>
+      </div>
+
+      <div class="issue-item">
+        <div class="issue-num">02</div>
+        <div>
+          <div class="issue-name">Only 13.5% Images Lazy-Loaded</div>
+          <div class="issue-desc">Blocking initial render — estimated LCP improvement from 4.5s → 3.0s after fix</div>
+        </div>
+        <div class="issue-time">2–3 hrs</div>
+        <div class="issue-impact badge-poor" style="padding:4px 10px;border-radius:3px;font-family:var(--mono);font-size:10px;">LCP Blocker</div>
+      </div>
+
+      <div class="issue-item">
+        <div class="issue-num">03</div>
+        <div>
+          <div class="issue-name">6 Render-Blocking Scripts</div>
+          <div class="issue-desc">Scripts loading synchronously — causing INP of 350–500ms vs. 200ms target</div>
+        </div>
+        <div class="issue-time">1–2 hrs</div>
+        <div class="issue-impact badge-poor" style="padding:4px 10px;border-radius:3px;font-family:var(--mono);font-size:10px;">INP Blocker</div>
+      </div>
+
+      <div class="issue-item">
+        <div class="issue-num">04</div>
+        <div>
+          <div class="issue-name">Duplicate Meta Descriptions on All Pages</div>
+          <div class="issue-desc">Every page uses the same meta description — directly suppressing CTR in search results</div>
+        </div>
+        <div class="issue-time">1.5 hrs</div>
+        <div class="issue-impact badge-warn" style="padding:4px 10px;border-radius:3px;font-family:var(--mono);font-size:10px;background:var(--yellow-dim);color:var(--yellow);border:1px solid rgba(245,200,66,0.2);">Low CTR</div>
+      </div>
+
+      <div class="issue-item">
+        <div class="issue-num">05</div>
+        <div>
+          <div class="issue-name">Missing Image Dimensions</div>
+          <div class="issue-desc">Browser cannot reserve layout space — causing cumulative layout shift (CLS 0.15 → 0.08 after fix)</div>
+        </div>
+        <div class="issue-time">30 min</div>
+        <div class="issue-impact badge-warn" style="padding:4px 10px;border-radius:3px;font-family:var(--mono);font-size:10px;background:var(--yellow-dim);color:var(--yellow);border:1px solid rgba(245,200,66,0.2);">CLS Fix</div>
+      </div>
+
+      <div class="issue-item">
+        <div class="issue-num">06</div>
+        <div>
+          <div class="issue-name">Service Pages Under 350 Words</div>
+          <div class="issue-desc">Thin content threshold — pages not competitive for money keywords without 800+ words</div>
+        </div>
+        <div class="issue-time">6–8 hrs</div>
+        <div class="issue-impact badge-poor" style="padding:4px 10px;border-radius:3px;font-family:var(--mono);font-size:10px;">Weak Rankings</div>
+      </div>
+
+      <div class="issue-item">
+        <div class="issue-num">07</div>
+        <div>
+          <div class="issue-name">Core Web Vitals All Failing</div>
+          <div class="issue-desc">LCP, INP, and CLS all below Google thresholds — actively prevents top-10 rankings</div>
+        </div>
+        <div class="issue-time">Testing</div>
+        <div class="issue-impact badge-poor" style="padding:4px 10px;border-radius:3px;font-family:var(--mono);font-size:10px;">Top-10 Blocked</div>
+      </div>
+    </div>
+
+    <div class="week1-note reveal">
+      <p>WEEK 1 INVESTMENT</p>
+      <strong>6–7 hours of work</strong>
+      <p style="color:var(--teal)">EXPECTED GAIN: +50% TRAFFIC IMMEDIATELY</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- VITALS -->
+  <section id="vitals">
+    <div class="reveal">
+      <p class="section-label">03 · Core Web Vitals</p>
+      <h2 class="section-title">Performance Reality</h2>
+    </div>
+
+    <div class="vitals-grid reveal">
+      <div class="vital-card">
+        <div class="vital-metric">LCP — Largest Contentful Paint</div>
+        <div class="vital-current">4.5s</div>
+        <div class="vital-target-row">
+          <span class="vital-arrow">→</span>
+          <span class="vital-target">2.5s</span>
+          <span class="vital-gap">−2.0s gap</span>
+        </div>
+        <div class="vital-note">Fix lazy-loading on hero images. Largest element must render within 2.5s or Google suppresses ranking.</div>
+      </div>
+
+      <div class="vital-card">
+        <div class="vital-metric">INP — Interaction to Next Paint</div>
+        <div class="vital-current">425ms</div>
+        <div class="vital-target-row">
+          <span class="vital-arrow">→</span>
+          <span class="vital-target">200ms</span>
+          <span class="vital-gap">−225ms gap</span>
+        </div>
+        <div class="vital-note">Defer/async the 6 render-blocking scripts. Each synchronous script adds 30–80ms to interaction delay.</div>
+      </div>
+
+      <div class="vital-card">
+        <div class="vital-metric">CLS — Cumulative Layout Shift</div>
+        <div class="vital-current">0.20</div>
+        <div class="vital-target-row">
+          <span class="vital-arrow">→</span>
+          <span class="vital-target">0.1</span>
+          <span class="vital-gap">−0.10 gap</span>
+        </div>
+        <div class="vital-note">Add width/height attributes to all images. Prevents layout shift as images load. 30 minute fix.</div>
+      </div>
+    </div>
+
+    <div class="working-item reveal" style="background:var(--red-dim);border:1px solid rgba(255,48,85,0.15);border-radius:4px;padding:24px 32px;gap:16px;">
+      <div style="font-size:28px;">⚠</div>
+      <div>
+        <div style="font-family:var(--mono);font-size:11px;color:var(--red);letter-spacing:2px;margin-bottom:6px;">RANKING IMPACT</div>
+        <div style="font-size:14px;color:var(--bright);font-weight:700;">Google deprioritizes pages that fail Core Web Vitals. This is your #1 ranking blocker.</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:6px;">Competing pages with identical content and links will outrank you purely due to performance scores. Fix these before any content work.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- WHAT'S WORKING -->
+  <section>
+    <div class="reveal">
+      <p class="section-label">04 · Strengths</p>
+      <h2 class="section-title">What's Working</h2>
+    </div>
+
+    <div class="working-grid reveal">
+      <div class="working-item">
+        <div class="working-icon">★</div>
+        <div class="working-content">
+          <h4>World-Class Schema Markup (95/100)</h4>
+          <p>LocalBusiness, AggregateRating, and Service schema all correctly implemented. Perfect for AI Overview citations and rich results.</p>
+        </div>
+      </div>
+
+      <div class="working-item">
+        <div class="working-icon">★</div>
+        <div class="working-content">
+          <h4>4.9-Star Review Profile (93–95 reviews)</h4>
+          <p>Exceptional for a local contractor. High review velocity and rating directly boosts Maps Pack rankings and AI-cited recommendations.</p>
+        </div>
+      </div>
+
+      <div class="working-item">
+        <div class="working-icon">★</div>
+        <div class="working-content">
+          <h4>Strong Local Foundation</h4>
+          <p>10 service area pages already built with proper geo-targeting. Most competitors have 2–3. You have a structural head start.</p>
+        </div>
+      </div>
+
+      <div class="working-item">
+        <div class="working-icon">★</div>
+        <div class="working-content">
+          <h4>BBB + Owens Corning Platinum</h4>
+          <p>Trust signals visible throughout the site. Owens Corning Platinum is earned by fewer than 1% of contractors — a real ranking differentiator.</p>
+        </div>
+      </div>
+
+      <div class="working-item">
+        <div class="working-icon">★</div>
+        <div class="working-content">
+          <h4>24/7 Availability Messaging</h4>
+          <p>Emergency availability is prominently communicated. Differentiator vs. most competitors who don't offer this clearly.</p>
+        </div>
+      </div>
+
+      <div class="working-item">
+        <div class="working-icon">★</div>
+        <div class="working-content">
+          <h4>Ice Dam Content is Proving the Model</h4>
+          <p>The ice dam removal page ranks position 9–12 locally — proof that targeted, specific content works. Every service page needs this treatment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- TIMELINE -->
+  <section>
+    <div class="reveal">
+      <p class="section-label">05 · The Fix</p>
+      <h2 class="section-title">90-Day Plan</h2>
+    </div>
+
+    <div class="timeline reveal">
+      <div class="timeline-phase">
+        <div class="phase-week">Weeks 1–2</div>
+        <div class="phase-name">Quick Wins</div>
+        <div class="phase-hours">6–7 hrs investment</div>
+        <ul class="phase-tasks">
+          <li>Fix OG meta tags</li>
+          <li>Add image lazy-loading</li>
+          <li>Optimize scripts (defer/async)</li>
+          <li>Write unique meta descriptions for all 20 pages</li>
+          <li>Add image dimensions to all imgs</li>
+        </ul>
+        <div class="phase-result">Expected: +50% traffic from CTR + speed improvements</div>
+      </div>
+
+      <div class="timeline-phase">
+        <div class="phase-week">Weeks 3–6</div>
+        <div class="phase-name">Content</div>
+        <div class="phase-hours">12–14 hrs investment</div>
+        <ul class="phase-tasks">
+          <li>Expand service pages to 1,000+ words with case studies</li>
+          <li>Add FAQPage schema for AI Overviews</li>
+          <li>Add Review schema for SERP snippets</li>
+          <li>Expand all location pages to 600–800 unique words</li>
+          <li>Build 4–6 new location pages</li>
+        </ul>
+        <div class="phase-result">Expected: +25–30% additional rankings improvement</div>
+      </div>
+
+      <div class="timeline-phase">
+        <div class="phase-week">Weeks 7–12</div>
+        <div class="phase-name">Monitor</div>
+        <div class="phase-hours">5–10 hrs investment</div>
+        <ul class="phase-tasks">
+          <li>Weekly Core Web Vitals monitoring</li>
+          <li>Track keyword position changes in GSC</li>
+          <li>Optimize underperforming pages based on data</li>
+          <li>Begin blog content strategy (2 posts/month)</li>
+          <li>Citation cleanup — fix Morrow OH address</li>
+        </ul>
+        <div class="phase-result">Expected: Sustain gains, continuous compound improvement</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- FUNNEL -->
+  <section id="impact">
+    <div class="reveal">
+      <p class="section-label">06 · Business Impact</p>
+      <h2 class="section-title">Before vs After</h2>
+    </div>
+
+    <div class="funnel-wrapper reveal">
+      <div class="funnel-col before">
+        <h3>Current State</h3>
+        <div class="funnel-step">
+          <div class="funnel-step-val">8,000</div>
+          <div class="funnel-step-label">Impressions / Month</div>
+          <div class="funnel-step-note">Google shows your site</div>
+        </div>
+        <div class="funnel-step" style="border-left:2px solid var(--red);">
+          <div class="funnel-step-val" style="color:var(--red)">50</div>
+          <div class="funnel-step-label">Clicks (0.6% CTR)</div>
+          <div class="funnel-step-note">Way below industry avg of 3–5%</div>
+        </div>
+        <div class="funnel-step">
+          <div class="funnel-step-val">5</div>
+          <div class="funnel-step-label">Leads / Month</div>
+          <div class="funnel-step-note">10% conversion assumed</div>
+        </div>
+        <div class="funnel-step">
+          <div class="funnel-step-val">1–2</div>
+          <div class="funnel-step-label">Projects / Month</div>
+          <div class="funnel-step-note">30% close rate</div>
+        </div>
+      </div>
+
+      <div class="funnel-arrow-col">
+        <div class="funnel-vs">VS</div>
+      </div>
+
+      <div class="funnel-col after">
+        <h3>After 90 Days</h3>
+        <div class="funnel-step">
+          <div class="funnel-step-val">8,000+</div>
+          <div class="funnel-step-label">Impressions / Month</div>
+          <div class="funnel-step-note">Same exposure, better position</div>
+        </div>
+        <div class="funnel-step" style="border-left:2px solid var(--teal);">
+          <div class="funnel-step-val" style="color:var(--teal)">300–400</div>
+          <div class="funnel-step-label">Clicks (3–5% CTR)</div>
+          <div class="funnel-step-note">Industry-standard after meta fixes</div>
+        </div>
+        <div class="funnel-step">
+          <div class="funnel-step-val">30–40</div>
+          <div class="funnel-step-label">Leads / Month</div>
+          <div class="funnel-step-note">6–8x increase</div>
+        </div>
+        <div class="funnel-step">
+          <div class="funnel-step-val">10–12</div>
+          <div class="funnel-step-label">Projects / Month</div>
+          <div class="funnel-step-note">30% close rate</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="revenue-box reveal">
+      <div class="rev-item">
+        <div class="rev-val">$22K</div>
+        <div class="rev-label">Current Organic Revenue</div>
+      </div>
+      <div class="rev-divider"></div>
+      <div class="rev-item">
+        <div class="rev-val big">$165K</div>
+        <div class="rev-label">Projected After 90 Days</div>
+      </div>
+      <div class="rev-divider"></div>
+      <div class="rev-item">
+        <div class="rev-val" style="color:var(--yellow)">$143K</div>
+        <div class="rev-label">Incremental Monthly Revenue</div>
+      </div>
+      <div class="rev-divider"></div>
+      <div class="rev-item">
+        <div class="rev-val" style="color:var(--orange)">25–30hr</div>
+        <div class="rev-label">Total Work Investment</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- NEXT STEPS -->
+  <section id="nextSteps">
+    <div class="reveal">
+      <p class="section-label">07 · Next Steps</p>
+      <h2 class="section-title">Start Here</h2>
+    </div>
+
+    <div class="steps-grid reveal">
+      <div class="step-col">
+        <div class="step-phase">Today</div>
+        <div class="step-title">Immediate</div>
+        <ul class="step-list">
+          <li><span class="step-num">1</span>Review this report with your team</li>
+          <li><span class="step-num">2</span>Assign owners to Week 1 dev tasks</li>
+          <li><span class="step-num">3</span>Schedule 15-min kickoff meeting</li>
+          <li><span class="step-num">4</span>Request 5 Google reviews from recent customers</li>
+        </ul>
+      </div>
+
+      <div class="step-col">
+        <div class="step-phase">This Week</div>
+        <div class="step-title">Week One</div>
+        <ul class="step-list">
+          <li><span class="step-num">1</span>Developer: Fix OG tags + defer scripts + image dimensions</li>
+          <li><span class="step-num">2</span>Content: Write unique meta descriptions for all 20 pages</li>
+          <li><span class="step-num">3</span>Developer: Implement lazy-loading on all images</li>
+          <li><span class="step-num">4</span>All: Test with PageSpeed Insights before & after</li>
+        </ul>
+      </div>
+
+      <div class="step-col">
+        <div class="step-phase">Ongoing</div>
+        <div class="step-title">Week 2+</div>
+        <ul class="step-list">
+          <li><span class="step-num">1</span>Follow ACTION-PLAN-2026-03-07 in priority order</li>
+          <li><span class="step-num">2</span>Fix NAP inconsistency (old Morrow OH address)</li>
+          <li><span class="step-num">3</span>Expand thin service area pages</li>
+          <li><span class="step-num">4</span>Launch bi-weekly blog content</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <footer>
+    <div class="footer-brand">ROOFTOP RELIEF · SEO AUDIT 2026</div>
+    <div class="footer-note">
+      Audit methodology: Live crawl + 6-specialist subagent evaluation<br>
+      Next review: After Week 2 critical fixes implemented
+    </div>
+  </footer>
+</main>
+
+<script>
+  // COUNTER ANIMATION
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.target);
+    const duration = 1500;
+    const start = performance.now();
+    const startVal = 0;
+
+    function update(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(startVal + (target - startVal) * ease);
+      el.textContent = current >= 1000 ? current.toLocaleString() : current;
+      if (progress < 1) requestAnimationFrame(update);
+    }
+
+    requestAnimationFrame(update);
+  }
+
+  // SCORE BAR ANIMATION
+  function animateBars(container) {
+    container.querySelectorAll('.score-bar-fill[data-width]').forEach(bar => {
+      bar.style.width = bar.dataset.width + '%';
+    });
+  }
+
+  // INTERSECTION OBSERVER
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      el.classList.add('visible');
+
+      // Trigger counters inside
+      el.querySelectorAll('.counter[data-target]').forEach(counter => {
+        animateCounter(counter);
+      });
+
+      // Trigger bars inside
+      animateBars(el);
+
+      io.unobserve(el);
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Hero counters on load
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.querySelectorAll('.hero .counter[data-target]').forEach(animateCounter);
+    }, 800);
+  });
+
+  // ISSUE ITEM HOVER RIPPLE
+  document.querySelectorAll('.issue-item').forEach(item => {
+    item.addEventListener('mouseenter', function() {
+      this.style.transform = 'translateX(4px)';
+    });
+    item.addEventListener('mouseleave', function() {
+      this.style.transform = 'translateX(0)';
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-E-A-T Content Audit — Rooftop Relief</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f8f4ec;
+    --paper: #f2ede3;
+    --ink: #1a150e;
+    --ink-light: #4a3f32;
+    --ink-faint: #9a8f82;
+    --rust: #b83a1e;
+    --rust-dim: rgba(184,58,30,0.08);
+    --sage: #3d6b52;
+    --sage-dim: rgba(61,107,82,0.08);
+    --gold: #b07a20;
+    --gold-dim: rgba(176,122,32,0.1);
+    --border: #ddd5c5;
+    --serif: 'Playfair Display', serif;
+    --body: 'Crimson Pro', serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  /* Paper texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  /* MASTHEAD */
+  .masthead {
+    border-bottom: 3px double var(--border);
+    padding: 48px 80px 32px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: end;
+    gap: 40px;
+  }
+
+  .masthead-left {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-faint);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    line-height: 2;
+  }
+
+  .masthead-center {
+    text-align: center;
+  }
+
+  .pub-name {
+    font-family: var(--serif);
+    font-size: 11px;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 12px;
+  }
+
+  .masthead-title {
+    font-family: var(--serif);
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .masthead-sub {
+    font-family: var(--body);
+    font-style: italic;
+    font-size: 18px;
+    color: var(--ink-light);
+    margin-top: 8px;
+  }
+
+  .masthead-right {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-faint);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    line-height: 2;
+    text-align: right;
+  }
+
+  .ruling {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 12px 0;
+  }
+
+  .ruling-line { flex: 1; height: 1px; background: var(--border); }
+  .ruling-diamond { width: 6px; height: 6px; background: var(--rust); transform: rotate(45deg); flex-shrink: 0; }
+
+  /* DECK */
+  .deck {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 80px 0;
+  }
+
+  .deck-text {
+    font-family: var(--body);
+    font-size: 21px;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--ink-light);
+    border-left: 3px solid var(--rust);
+    padding-left: 24px;
+  }
+
+  /* MAIN LAYOUT */
+  .main-layout {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 0;
+    border-top: 1px solid var(--border);
+    margin-top: 32px;
+  }
+
+  .article-body { padding: 40px 80px 40px 80px; border-right: 1px solid var(--border); }
+
+  .sidebar { padding: 40px 32px; }
+
+  /* SECTION HEADERS */
+  .section-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--rust);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+
+  h3 {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--ink);
+    margin: 32px 0 12px;
+  }
+
+  p { margin-bottom: 16px; }
+
+  /* EEAT RADAR */
+  .radar-container {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin: 32px 0;
+  }
+
+  .radar-legend {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .radar-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .radar-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .radar-name {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-light);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .radar-score {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .radar-bar-track {
+    height: 5px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .radar-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    width: 0;
+    transition: width 1.2s cubic-bezier(0.25,1,0.5,1);
+  }
+
+  .fill-rust { background: var(--rust); }
+  .fill-gold { background: var(--gold); }
+  .fill-sage { background: var(--sage); }
+
+  .radar-status {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
+
+  .status-weak { color: var(--rust); }
+  .status-ok { color: var(--gold); }
+  .status-good { color: var(--sage); }
+
+  /* PULLQUOTE */
+  .pullquote {
+    margin: 32px -20px;
+    padding: 24px 32px;
+    border-top: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    text-align: center;
+  }
+
+  .pullquote-text {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+
+  .pullquote-attr {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-faint);
+    letter-spacing: 2px;
+    margin-top: 12px;
+    text-transform: uppercase;
+  }
+
+  /* FINDINGS TABLE */
+  .findings-table { width: 100%; border-collapse: collapse; margin: 24px 0; }
+
+  .findings-table th {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    border-bottom: 2px solid var(--ink);
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 400;
+  }
+
+  .findings-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    vertical-align: top;
+  }
+
+  .findings-table tbody tr:hover { background: var(--gold-dim); }
+
+  .td-label { font-family: var(--mono); font-size: 11px; color: var(--ink-light); }
+  .td-score { font-family: var(--serif); font-size: 18px; font-weight: 700; }
+  .score-poor { color: var(--rust); }
+  .score-mid { color: var(--gold); }
+  .score-good { color: var(--sage); }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 2px;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .tag-crit { background: var(--rust-dim); color: var(--rust); border: 1px solid rgba(184,58,30,0.2); }
+  .tag-warn { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(176,122,32,0.2); }
+  .tag-good { background: var(--sage-dim); color: var(--sage); border: 1px solid rgba(61,107,82,0.2); }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; margin: 16px 0; display: flex; flex-direction: column; gap: 8px; }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 15px;
+    color: var(--ink-light);
+    padding: 8px 12px;
+    background: transparent;
+    border-radius: 2px;
+    transition: background 0.2s;
+    cursor: default;
+  }
+
+  .check-item:hover { background: var(--gold-dim); }
+
+  .check-icon { flex-shrink: 0; margin-top: 2px; font-size: 12px; }
+  .check-icon.bad { color: var(--rust); }
+  .check-icon.good { color: var(--sage); }
+  .check-icon.warn { color: var(--gold); }
+
+  /* CONTENT GAP TABLE */
+  .gap-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+
+  .gap-table th {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--ink-faint);
+    border-bottom: 2px solid var(--ink);
+    padding: 6px 8px;
+    text-align: left;
+    font-weight: 400;
+  }
+
+  .gap-table td {
+    padding: 8px;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-light);
+  }
+
+  .gap-table tbody tr:hover { background: var(--rust-dim); }
+
+  .word-current { color: var(--rust); font-weight: 500; }
+  .word-target { color: var(--sage); font-weight: 500; }
+
+  /* DIVIDER */
+  .article-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 40px 0;
+  }
+
+  .div-line { flex: 1; height: 1px; background: var(--border); }
+  .div-text { font-family: var(--mono); font-size: 9px; color: var(--ink-faint); letter-spacing: 3px; }
+
+  /* ROADMAP */
+  .roadmap { display: flex; flex-direction: column; gap: 1px; margin: 16px 0; }
+
+  .roadmap-row {
+    display: grid;
+    grid-template-columns: 100px 1fr 120px;
+    gap: 16px;
+    align-items: start;
+    padding: 14px 16px;
+    background: var(--paper);
+    border-left: 3px solid transparent;
+    transition: border-color 0.2s, background 0.2s;
+    cursor: default;
+  }
+
+  .roadmap-row:hover { border-left-color: var(--rust); background: var(--rust-dim); }
+
+  .roadmap-week {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-faint);
+    letter-spacing: 2px;
+  }
+
+  .roadmap-task {
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+
+  .roadmap-impact {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-align: right;
+    line-height: 1.4;
+  }
+
+  /* SIDEBAR ELEMENTS */
+  .sidebar h4 {
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  .sidebar-scores {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .sidebar-score-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .score-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .score-name {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-faint);
+    letter-spacing: 1px;
+  }
+
+  .score-num {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .sidebar-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 24px 0;
+  }
+
+  .quick-win {
+    padding: 12px;
+    background: var(--paper);
+    border-left: 2px solid var(--rust);
+    margin-bottom: 8px;
+  }
+
+  .quick-win-title {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--rust);
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .quick-win-desc {
+    font-size: 13px;
+    color: var(--ink-light);
+    line-height: 1.5;
+  }
+
+  .quick-win-meta {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--ink-faint);
+    margin-top: 4px;
+  }
+
+  /* AGENCY BOX */
+  .agency-box {
+    padding: 20px;
+    background: var(--rust-dim);
+    border: 1px solid rgba(184,58,30,0.2);
+    border-radius: 2px;
+    margin: 24px 0;
+  }
+
+  .agency-box h5 {
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--rust);
+    margin-bottom: 12px;
+  }
+
+  .agency-q {
+    font-size: 13px;
+    color: var(--ink);
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(184,58,30,0.15);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .agency-q::before {
+    content: attr(data-n);
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--rust);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 3px double var(--border);
+    padding: 24px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-text { font-family: var(--mono); font-size: 10px; color: var(--ink-faint); letter-spacing: 2px; }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.vis { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="masthead-left">
+    ROOFTOP RELIEF<br>
+    rooftoprelief.com<br>
+    Loveland, OH 45140<br>
+    (513) 848-5343
+  </div>
+  <div class="masthead-center">
+    <div class="pub-name">Content Intelligence Report</div>
+    <div class="ruling"><div class="ruling-line"></div><div class="ruling-diamond"></div><div class="ruling-line"></div></div>
+    <div class="masthead-title">E-E-A-T<br>Audit</div>
+    <div class="masthead-sub">Experience · Expertise · Authoritativeness · Trust</div>
+    <div class="ruling"><div class="ruling-line"></div><div class="ruling-diamond"></div><div class="ruling-line"></div></div>
+  </div>
+  <div class="masthead-right">
+    March 7, 2026<br>
+    Content Specialist<br>
+    Full-Site Evaluation<br>
+    6 Sub-Analyses
+  </div>
+</div>
+
+<div class="deck">
+  <p class="deck-text">Your site earns a 62/100 on E-E-A-T — strong in trust and authority, critically weak in demonstrating real-world experience and technical expertise. The gap between your actual capabilities and what Google sees on the page is costing you rankings on every money keyword.</p>
+</div>
+
+<div class="main-layout">
+  <article class="article-body">
+
+    <!-- SCORES OVERVIEW -->
+    <div class="reveal">
+      <div class="section-num">§ 01</div>
+      <h2>The Score Card</h2>
+
+      <div class="radar-container">
+        <svg width="200" height="200" viewBox="-100 -100 200 200" id="radarSvg" style="flex-shrink:0;"></svg>
+        <div class="radar-legend">
+          <div class="radar-item">
+            <div class="radar-item-header">
+              <span class="radar-name">Experience</span>
+              <span class="radar-score score-poor">52</span>
+            </div>
+            <div class="radar-bar-track"><div class="radar-bar-fill fill-rust" data-w="52"></div></div>
+            <div class="radar-status status-weak">No case studies, no project documentation</div>
+          </div>
+          <div class="radar-item">
+            <div class="radar-item-header">
+              <span class="radar-name">Expertise</span>
+              <span class="radar-score score-poor">58</span>
+            </div>
+            <div class="radar-bar-track"><div class="radar-bar-fill fill-rust" data-w="58"></div></div>
+            <div class="radar-status status-weak">No team bios, thin service page depth</div>
+          </div>
+          <div class="radar-item">
+            <div class="radar-item-header">
+              <span class="radar-name">Authority</span>
+              <span class="radar-score score-mid">72</span>
+            </div>
+            <div class="radar-bar-track"><div class="radar-bar-fill fill-gold" data-w="72"></div></div>
+            <div class="radar-status status-ok">Good reviews, Owens Corning + BBB</div>
+          </div>
+          <div class="radar-item">
+            <div class="radar-item-header">
+              <span class="radar-name">Trust</span>
+              <span class="radar-score score-good">78</span>
+            </div>
+            <div class="radar-bar-track"><div class="radar-bar-fill fill-sage" data-w="78"></div></div>
+            <div class="radar-status status-good">NAP visible, HTTPS, 95+ reviews</div>
+          </div>
+        </div>
+      </div>
+
+      <table class="findings-table">
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Current</th>
+            <th>30-Day Target</th>
+            <th>90-Day Target</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-label">CONTENT QUALITY</td>
+            <td><span class="td-score score-poor">58</span><span style="font-size:12px;color:var(--ink-faint)">/100</span></td>
+            <td><span class="td-score score-mid">72</span><span style="font-size:12px;color:var(--ink-faint)">/100</span></td>
+            <td><span class="td-score score-good">85</span><span style="font-size:12px;color:var(--ink-faint)">/100</span></td>
+            <td><span class="tag tag-crit">Below Standard</span></td>
+          </tr>
+          <tr>
+            <td class="td-label">E-E-A-T OVERALL</td>
+            <td><span class="td-score score-poor">62</span><span style="font-size:12px;color:var(--ink-faint)">/100</span></td>
+            <td><span class="td-score score-mid">74</span><span style="font-size:12px;color:var(--ink-faint)">/100</span></td>
+            <td><span class="td-score score-good">82</span><span style="font-size:12px;color:var(--ink-faint)">/100</span></td>
+            <td><span class="tag tag-warn">Acceptable</span></td>
+          </tr>
+          <tr>
+            <td class="td-label">AI CITATION READINESS</td>
+            <td><span class="td-score score-poor">45</span><span style="font-size:12px;color:var(--ink-faint)">/100</span></td>
+            <td><span class="td-score score-mid">65</span><span style="font-size:12px;color:var(--ink-faint)">/100</span></td>
+            <td><span class="td-score score-good">80</span><span style="font-size:12px;color:var(--ink-faint)">/100</span></td>
+            <td><span class="tag tag-crit">Needs Work</span></td>
+          </tr>
+          <tr>
+            <td class="td-label">AVG SERVICE PAGE</td>
+            <td class="td-label word-current">~350 words</td>
+            <td class="td-label word-target">700 words</td>
+            <td class="td-label word-target">900+ words</td>
+            <td><span class="tag tag-crit">50% Short</span></td>
+          </tr>
+          <tr>
+            <td class="td-label">UNIQUE META DESC</td>
+            <td class="td-label word-current">0 / 15 pages</td>
+            <td class="td-label word-target">15 / 15</td>
+            <td class="td-label word-target">15 / 15</td>
+            <td><span class="tag tag-crit">All Duplicated</span></td>
+          </tr>
+          <tr>
+            <td class="td-label">FAQ SCHEMA PAGES</td>
+            <td class="td-label word-current">0 / 15</td>
+            <td class="td-label word-target">5 / 15</td>
+            <td class="td-label word-target">15 / 15</td>
+            <td><span class="tag tag-crit">Missing</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="article-divider reveal"><div class="div-line"></div><div class="div-text">§ EXPERIENCE</div><div class="div-line"></div></div>
+
+    <!-- EXPERIENCE -->
+    <div class="reveal">
+      <div class="section-num">§ 02</div>
+      <h2>Experience — 52/100</h2>
+
+      <p>Experience is Google's newest E-E-A-T dimension — it measures whether content reflects <em>first-hand knowledge</em>. For a roofing contractor, this means project documentation, before/after evidence, real timelines, and proprietary data from your own job history.</p>
+
+      <div class="pullquote">
+        <div class="pullquote-text">"We see structural damage on 40% of the roofs we inspect — not because homeowners waited too long, but because previous contractors didn't properly assess the damage beneath the surface."</div>
+        <div class="pullquote-attr">This is the kind of first-hand claim Google wants to see. It's absent from every page.</div>
+      </div>
+
+      <h3>What's Working</h3>
+      <ul class="checklist">
+        <li class="check-item"><span class="check-icon good">✓</span> "750+ roofs replaced" — credible, specific, verifiable</li>
+        <li class="check-item"><span class="check-icon good">✓</span> 95+ verified Google reviews — real customer voice</li>
+        <li class="check-item"><span class="check-icon good">✓</span> 4.9/5.0 rating — strong social proof</li>
+      </ul>
+
+      <h3>What's Missing</h3>
+      <ul class="checklist">
+        <li class="check-item"><span class="check-icon bad">✗</span> No case studies with before/after documentation</li>
+        <li class="check-item"><span class="check-icon bad">✗</span> No job timeline documentation ("Day 1 of replacement")</li>
+        <li class="check-item"><span class="check-icon bad">✗</span> No original data or seasonal analysis</li>
+        <li class="check-item"><span class="check-icon bad">✗</span> Location pages say "We serve Milford" — not "We've completed 47 jobs in Milford"</li>
+        <li class="check-item"><span class="check-icon bad">✗</span> No crew-in-action content on service pages</li>
+        <li class="check-item"><span class="check-icon bad">✗</span> No cost/materials case studies by specific project</li>
+      </ul>
+    </div>
+
+    <div class="article-divider reveal"><div class="div-line"></div><div class="div-text">§ EXPERTISE</div><div class="div-line"></div></div>
+
+    <!-- EXPERTISE -->
+    <div class="reveal">
+      <div class="section-num">§ 03</div>
+      <h2>Expertise — 58/100</h2>
+
+      <p>Expertise measures whether your content demonstrates deep professional knowledge. Your certifications prove it. Your page content does not. A homeowner reading your service pages cannot distinguish you from any other roofer — and Google's quality evaluators rate pages on exactly that.</p>
+
+      <h3>The Content Quality Gap</h3>
+
+      <table class="gap-table">
+        <thead>
+          <tr>
+            <th>Page</th>
+            <th>Current Words</th>
+            <th>Required</th>
+            <th>Gap</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>/roof-replacement</td><td class="word-current">~350</td><td class="word-target">800+</td><td>−450</td><td><span class="tag tag-crit">Thin</span></td></tr>
+          <tr><td>/roof-repair</td><td class="word-current">~350</td><td class="word-target">800+</td><td>−450</td><td><span class="tag tag-crit">Thin</span></td></tr>
+          <tr><td>/emergency-roof-repair</td><td class="word-current">~350</td><td class="word-target">800+</td><td>−450</td><td><span class="tag tag-crit">Thin</span></td></tr>
+          <tr><td>/storm-damage-roofing</td><td class="word-current">~350</td><td class="word-target">800+</td><td>−450</td><td><span class="tag tag-crit">Thin</span></td></tr>
+          <tr><td>/commercial-roofing</td><td class="word-current">~350</td><td class="word-target">800+</td><td>−450</td><td><span class="tag tag-crit">Thin</span></td></tr>
+          <tr><td>/gutters</td><td class="word-current">~300</td><td class="word-target">600+</td><td>−300</td><td><span class="tag tag-crit">Thin</span></td></tr>
+          <tr><td>Location pages (10)</td><td class="word-current">~250</td><td class="word-target">600-800</td><td>−350-550</td><td><span class="tag tag-crit">Critical</span></td></tr>
+        </tbody>
+      </table>
+
+      <h3>What Missing Expertise Looks Like</h3>
+      <p>Current (generic): <em>"We offer roof repair services in Cincinnati. Our experienced team can fix any roofing issue."</em></p>
+      <p>Expert-level: <em>"Roof Repair in Cincinnati: Why Most Roofers Get It Wrong — We find structural damage in 40% of the roofs we inspect. Not because homeowners waited, but because patch jobs don't address the deck. Here's how we diagnose the difference..."</em></p>
+
+      <ul class="checklist">
+        <li class="check-item"><span class="check-icon bad">✗</span> No team bios or staff credentials visible</li>
+        <li class="check-item"><span class="check-icon bad">✗</span> No founder background or origin story</li>
+        <li class="check-item"><span class="check-icon bad">✗</span> Ohio license numbers not displayed</li>
+        <li class="check-item"><span class="check-icon bad">✗</span> No FAQ sections with technical depth</li>
+        <li class="check-item"><span class="check-icon bad">✗</span> Service pages don't explain <em>why</em> — only <em>what</em></li>
+        <li class="check-item"><span class="check-icon good">✓</span> Owens Corning Platinum Preferred — powerful credential, underutilized</li>
+        <li class="check-item"><span class="check-icon good">✓</span> BBB Accredited — trust signal, present</li>
+      </ul>
+    </div>
+
+    <div class="article-divider reveal"><div class="div-line"></div><div class="div-text">§ AI READINESS</div><div class="div-line"></div></div>
+
+    <!-- AI READINESS -->
+    <div class="reveal">
+      <div class="section-num">§ 04</div>
+      <h2>AI Citation Readiness — 45/100</h2>
+
+      <p>Google AI Mode, ChatGPT, Perplexity, and Bing Copilot now generate answers by citing web content. Sites that structure content for AI extraction — with quotable facts, FAQ schema, author attribution, and specific data — appear in AI answers. Sites without this structure are invisible to AI search.</p>
+
+      <table class="gap-table">
+        <thead>
+          <tr><th>Element</th><th>Current</th><th>Impact</th><th>Fix Effort</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>FAQPage schema</td><td class="word-current">Missing</td><td>Featured snippets + AI Overviews</td><td><span class="tag tag-warn">3 hrs</span></td></tr>
+          <tr><td>Specific statistics</td><td class="word-current">Missing</td><td>Quotable by AI systems</td><td><span class="tag tag-warn">2 hrs</span></td></tr>
+          <tr><td>Author attribution</td><td class="word-current">Missing</td><td>Credibility for AI citation</td><td><span class="tag tag-good">1 hr</span></td></tr>
+          <tr><td>Publish/update dates</td><td class="word-current">Missing</td><td>Freshness signals for AI</td><td><span class="tag tag-good">30 min</span></td></tr>
+          <tr><td>LocalBusiness schema</td><td class="word-current">Incomplete</td><td>Local AI search visibility</td><td><span class="tag tag-warn">2 hrs</span></td></tr>
+          <tr><td>Article/BlogPost schema</td><td class="word-current">Missing</td><td>Blog content indexing</td><td><span class="tag tag-warn">2 hrs</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="article-divider reveal"><div class="div-line"></div><div class="div-text">§ ROADMAP</div><div class="div-line"></div></div>
+
+    <!-- ROADMAP -->
+    <div class="reveal">
+      <div class="section-num">§ 05</div>
+      <h2>30-Day Roadmap</h2>
+
+      <div class="roadmap">
+        <div class="roadmap-row">
+          <div class="roadmap-week">WEEK 1</div>
+          <div class="roadmap-task">Fix all NAP inconsistencies — update old Morrow, OH address across all directories</div>
+          <div class="roadmap-impact" style="color:var(--rust)">+15–20 positions local</div>
+        </div>
+        <div class="roadmap-row">
+          <div class="roadmap-week">WEEK 1</div>
+          <div class="roadmap-task">Write unique meta descriptions for all 15–25 pages (keyword-targeted, 155 chars)</div>
+          <div class="roadmap-impact" style="color:var(--rust)">+20–40% CTR</div>
+        </div>
+        <div class="roadmap-row">
+          <div class="roadmap-week">WEEK 2</div>
+          <div class="roadmap-task">Rewrite /emergency-roof-repair — 800+ words, local focus, process, FAQ section</div>
+          <div class="roadmap-impact" style="color:var(--gold)">pos 36 → 15–20</div>
+        </div>
+        <div class="roadmap-row">
+          <div class="roadmap-week">WEEK 2</div>
+          <div class="roadmap-task">Rewrite /roof-repair — 800+ words, repair vs. replacement guide, technical depth</div>
+          <div class="roadmap-impact" style="color:var(--gold)">pos 36 → 20–25</div>
+        </div>
+        <div class="roadmap-row">
+          <div class="roadmap-week">WEEK 2</div>
+          <div class="roadmap-task">Add founder/owner bio to /about-us with photo, credentials, and origin story</div>
+          <div class="roadmap-impact" style="color:var(--sage)">Trust + E-E-A-T</div>
+        </div>
+        <div class="roadmap-row">
+          <div class="roadmap-week">WEEK 3</div>
+          <div class="roadmap-task">Add FAQPage schema to top 5 service pages (5–8 questions each)</div>
+          <div class="roadmap-impact" style="color:var(--sage)">Featured snippets</div>
+        </div>
+        <div class="roadmap-row">
+          <div class="roadmap-week">WEEK 3</div>
+          <div class="roadmap-task">Expand /service-areas/blue-ash-oh-roofer to 700+ words (position 21.3 → page 1)</div>
+          <div class="roadmap-impact" style="color:var(--gold)">pos 21 → 10–12</div>
+        </div>
+        <div class="roadmap-row">
+          <div class="roadmap-week">WEEK 4</div>
+          <div class="roadmap-task">Build 3 case studies: before/after photos, problem/solution, customer quote, schema</div>
+          <div class="roadmap-impact" style="color:var(--sage)">Authority + AI</div>
+        </div>
+        <div class="roadmap-row">
+          <div class="roadmap-week">WEEK 4</div>
+          <div class="roadmap-task">Add testimonials to every service page (2–3 relevant reviews per page)</div>
+          <div class="roadmap-impact" style="color:var(--sage)">Conversion lift</div>
+        </div>
+      </div>
+
+      <p style="margin-top:24px;font-style:italic;color:var(--ink-faint);font-size:14px;">Expected 30-day result: Average GSC position from 28.5 → 22.0 · Monthly organic clicks 50 → 150–200</p>
+    </div>
+
+  </article>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="reveal">
+      <div class="sidebar-divider"></div>
+      <h4>Scores at a Glance</h4>
+      <div class="sidebar-scores">
+        <div class="sidebar-score-item">
+          <div class="score-row">
+            <span class="score-name">CONTENT QUALITY</span>
+            <span class="score-num score-poor">58</span>
+          </div>
+          <div style="height:3px;background:var(--border);border-radius:2px;overflow:hidden;"><div style="height:100%;width:0;background:var(--rust);transition:width 1.2s ease;" data-w="58" class="sidebar-bar"></div></div>
+        </div>
+        <div class="sidebar-score-item">
+          <div class="score-row">
+            <span class="score-name">E-E-A-T OVERALL</span>
+            <span class="score-num score-poor">62</span>
+          </div>
+          <div style="height:3px;background:var(--border);border-radius:2px;overflow:hidden;"><div style="height:100%;width:0;background:var(--gold);transition:width 1.2s ease;" data-w="62" class="sidebar-bar"></div></div>
+        </div>
+        <div class="sidebar-score-item">
+          <div class="score-row">
+            <span class="score-name">AI READINESS</span>
+            <span class="score-num score-poor">45</span>
+          </div>
+          <div style="height:3px;background:var(--border);border-radius:2px;overflow:hidden;"><div style="height:100%;width:0;background:var(--rust);transition:width 1.2s ease;" data-w="45" class="sidebar-bar"></div></div>
+        </div>
+      </div>
+
+      <div class="sidebar-divider"></div>
+      <h4>Quick Wins</h4>
+      <div class="quick-win">
+        <div class="quick-win-title">FIX DUPLICATE METAS</div>
+        <div class="quick-win-desc">All pages share one meta description. Unique versions = +20–40% CTR.</div>
+        <div class="quick-win-meta">2 HRS · HIGH IMPACT</div>
+      </div>
+      <div class="quick-win">
+        <div class="quick-win-title">ADD FAQ SCHEMA</div>
+        <div class="quick-win-desc">5 pages with FAQPage schema targets featured snippets + AI citations.</div>
+        <div class="quick-win-meta">3 HRS · HIGH IMPACT</div>
+      </div>
+      <div class="quick-win">
+        <div class="quick-win-title">OWNER BIO</div>
+        <div class="quick-win-desc">Name, photo, credentials on /about-us. E-E-A-T requires a named human.</div>
+        <div class="quick-win-meta">1 HR · MEDIUM IMPACT</div>
+      </div>
+      <div class="quick-win">
+        <div class="quick-win-title">EXPAND BLUE ASH PAGE</div>
+        <div class="quick-win-desc">Position 21.3 with 2,076 impressions. 700 words could push to page 1.</div>
+        <div class="quick-win-meta">2 HRS · HIGH IMPACT</div>
+      </div>
+
+      <div class="sidebar-divider"></div>
+
+      <div class="agency-box">
+        <h5>Ask Your Agency</h5>
+        <div class="agency-q" data-n="1.">"Show me every page you modified in the last 3 months."</div>
+        <div class="agency-q" data-n="2.">"How many backlinks did you earn? From where?"</div>
+        <div class="agency-q" data-n="3.">"Why are my pages at position 30–37 with 8,000+ impressions?"</div>
+        <div class="agency-q" data-n="4.">"When did you last review our meta descriptions?"</div>
+        <div class="agency-q" data-n="5.">"What's the specific plan to reach page 1?"</div>
+      </div>
+
+      <div class="sidebar-divider"></div>
+
+      <h4>90-Day Targets</h4>
+      <div class="sidebar-scores">
+        <div class="sidebar-score-item">
+          <div class="score-row">
+            <span class="score-name">E-E-A-T SCORE</span>
+            <span class="score-num score-good" style="font-size:16px;">62 → 82</span>
+          </div>
+        </div>
+        <div class="sidebar-score-item">
+          <div class="score-row">
+            <span class="score-name">AVG GSC POSITION</span>
+            <span class="score-num score-good" style="font-size:16px;">28.5 → 12</span>
+          </div>
+        </div>
+        <div class="sidebar-score-item">
+          <div class="score-row">
+            <span class="score-name">MONTHLY CLICKS</span>
+            <span class="score-num score-good" style="font-size:16px;">50 → 400</span>
+          </div>
+        </div>
+        <div class="sidebar-score-item">
+          <div class="score-row">
+            <span class="score-name">AI CITATION SCORE</span>
+            <span class="score-num score-good" style="font-size:16px;">45 → 80</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+</div>
+
+<footer>
+  <div class="footer-text">E-E-A-T CONTENT QUALITY AUDIT · ROOFTOP RELIEF · MARCH 7, 2026</div>
+  <div class="footer-text">FULL REPORT: E-E-A-T-CONTENT-QUALITY-AUDIT-2026-03-07.MD</div>
+</footer>
+
+<script>
+// Radar SVG
+(function() {
+  const svg = document.getElementById('radarSvg');
+  const scores = [52, 58, 72, 78]; // E, E, A, T
+  const labels = ['Experience', 'Expertise', 'Authority', 'Trust'];
+  const colors = ['#b83a1e', '#b83a1e', '#b07a20', '#3d6b52'];
+  const n = 4;
+  const r = 75;
+  const angles = scores.map((_, i) => (i / n) * Math.PI * 2 - Math.PI / 2);
+
+  function pt(angle, radius) {
+    return [Math.cos(angle) * radius, Math.sin(angle) * radius];
+  }
+
+  // Grid circles
+  [25, 50, 75, 100].forEach(pct => {
+    const circ = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    circ.setAttribute('cx', 0); circ.setAttribute('cy', 0);
+    circ.setAttribute('r', r * pct / 100);
+    circ.setAttribute('fill', 'none');
+    circ.setAttribute('stroke', '#ddd5c5');
+    circ.setAttribute('stroke-width', '0.5');
+    svg.appendChild(circ);
+  });
+
+  // Axes
+  angles.forEach((angle) => {
+    const [x, y] = pt(angle, r);
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', 0); line.setAttribute('y1', 0);
+    line.setAttribute('x2', x); line.setAttribute('y2', y);
+    line.setAttribute('stroke', '#ddd5c5');
+    line.setAttribute('stroke-width', '0.5');
+    svg.appendChild(line);
+  });
+
+  // Data polygon
+  const pts = scores.map((s, i) => pt(angles[i], r * s / 100));
+  const polygon = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+  polygon.setAttribute('points', pts.map(p => p.join(',')).join(' '));
+  polygon.setAttribute('fill', 'rgba(184,58,30,0.15)');
+  polygon.setAttribute('stroke', '#b83a1e');
+  polygon.setAttribute('stroke-width', '1.5');
+  svg.appendChild(polygon);
+
+  // Dots + labels
+  scores.forEach((s, i) => {
+    const [x, y] = pt(angles[i], r * s / 100);
+    const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    dot.setAttribute('cx', x); dot.setAttribute('cy', y);
+    dot.setAttribute('r', 3);
+    dot.setAttribute('fill', colors[i]);
+    svg.appendChild(dot);
+
+    const [lx, ly] = pt(angles[i], r + 16);
+    const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    text.setAttribute('x', lx); text.setAttribute('y', ly);
+    text.setAttribute('text-anchor', 'middle');
+    text.setAttribute('dominant-baseline', 'middle');
+    text.setAttribute('font-family', 'DM Mono, monospace');
+    text.setAttribute('font-size', '7');
+    text.setAttribute('fill', '#9a8f82');
+    text.setAttribute('letter-spacing', '0.5');
+    text.textContent = labels[i].toUpperCase();
+    svg.appendChild(text);
+  });
+})();
+
+// Reveal observer
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('vis');
+    e.target.querySelectorAll('.radar-bar-fill[data-w], .sidebar-bar[data-w]').forEach(b => {
+      b.style.width = b.dataset.w + '%';
+    });
+    io.unobserve(e.target);
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
