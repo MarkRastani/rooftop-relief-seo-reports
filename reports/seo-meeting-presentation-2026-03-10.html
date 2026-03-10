@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO Meeting — Rooftop Relief | March 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0a;
+  --surface: #111;
+  --surface2: #181818;
+  --surface3: #222;
+  --border: #252525;
+  --border2: #333;
+  --amber: #f59e0b;
+  --amber-glow: rgba(245,158,11,0.12);
+  --orange: #ea580c;
+  --red: #dc2626;
+  --green: #16a34a;
+  --green-lt: #4ade80;
+  --yellow: #ca8a04;
+  --blue: #2563eb;
+  --text: #e5e7eb;
+  --text-dim: #9ca3af;
+  --text-muted: #6b7280;
+  --font-head: 'Syne', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+  --font-body: 'DM Sans', sans-serif;
+  --max: 1160px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ─── PRINT STYLES ─── */
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; color: #111; font-size: 12px; }
+  .slide { page-break-after: always; border: none !important; background: #fff !important; }
+  .slide-inner { padding: 24px !important; }
+  * { animation: none !important; transition: none !important; }
+  .tag, .badge { border: 1px solid #ccc !important; color: #333 !important; background: #f5f5f5 !important; }
+  .score-ring svg text { fill: #111 !important; }
+}
+
+/* ─── TOP BAR ─── */
+.topbar {
+  position: sticky; top: 0; z-index: 200;
+  background: rgba(10,10,10,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px; height: 54px;
+}
+.topbar-left { display: flex; align-items: center; gap: 16px; }
+.topbar-logo { font-family: var(--font-head); font-weight: 800; font-size: 15px; color: #fff; }
+.topbar-sep { color: var(--border2); }
+.topbar-label { font-family: var(--font-mono); font-size: 11px; color: var(--amber); letter-spacing: 0.1em; }
+.topbar-right { display: flex; align-items: center; gap: 12px; }
+.topbar-score { font-family: var(--font-mono); font-size: 13px; color: var(--text-dim); }
+.topbar-score span { color: var(--amber); font-size: 17px; font-weight: 500; }
+.btn-print {
+  padding: 6px 16px; background: var(--amber); color: #000; border: none;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+  letter-spacing: 0.08em; cursor: pointer; transition: opacity 0.15s;
+}
+.btn-print:hover { opacity: 0.85; }
+
+/* ─── SLIDE CONTAINER ─── */
+.slides { max-width: var(--max); margin: 0 auto; padding: 0 24px 80px; }
+
+/* ─── SLIDE ─── */
+.slide {
+  margin-top: 32px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  position: relative;
+  overflow: hidden;
+}
+.slide-inner { padding: 48px 52px; }
+
+/* slide header label */
+.slide-tag {
+  font-family: var(--font-mono);
+  font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.slide-tag span { color: var(--amber); }
+
+/* slide title */
+.slide-title {
+  font-family: var(--font-head);
+  font-size: 32px; font-weight: 800;
+  letter-spacing: -0.03em; color: #fff;
+  line-height: 1.1; margin-bottom: 6px;
+}
+.slide-subtitle {
+  font-size: 15px; color: var(--text-dim);
+  margin-bottom: 36px;
+}
+
+/* decorative corner */
+.slide::after {
+  content: '';
+  position: absolute; top: 0; right: 0;
+  width: 180px; height: 180px;
+  background: radial-gradient(ellipse at top right, rgba(245,158,11,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ─── HERO SLIDE ─── */
+.hero-slide {
+  background: linear-gradient(135deg, #0d0d0d 0%, #111 100%);
+  border-color: rgba(245,158,11,0.2);
+}
+.hero-slide::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 56px 56px;
+  pointer-events: none;
+}
+.hero-grid {
+  display: grid; grid-template-columns: 1fr auto;
+  gap: 48px; align-items: center; position: relative; z-index: 1;
+}
+.hero-eyebrow {
+  font-family: var(--font-mono); font-size: 11px;
+  color: var(--amber); letter-spacing: 0.14em;
+  text-transform: uppercase; margin-bottom: 14px;
+}
+.hero-h1 {
+  font-family: var(--font-head); font-size: 52px;
+  font-weight: 800; letter-spacing: -0.04em;
+  color: #fff; line-height: 1.0; margin-bottom: 12px;
+}
+.hero-h1 em { color: var(--amber); font-style: normal; }
+.hero-desc {
+  font-size: 16px; color: var(--text-dim);
+  max-width: 500px; line-height: 1.7; margin-bottom: 28px;
+}
+.hero-meta-row { display: flex; gap: 32px; flex-wrap: wrap; margin-bottom: 28px; }
+.hero-meta-item {}
+.hero-meta-label {
+  font-family: var(--font-mono); font-size: 9px;
+  color: var(--text-muted); letter-spacing: 0.12em; text-transform: uppercase;
+}
+.hero-meta-val {
+  font-family: var(--font-mono); font-size: 14px; color: var(--text);
+  margin-top: 2px;
+}
+.hero-cta-bar {
+  display: flex; gap: 12px; flex-wrap: wrap;
+}
+.cta-chip {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 16px; border: 1px solid var(--border2);
+  font-size: 13px; color: var(--text-dim);
+}
+.cta-chip.amber { border-color: rgba(245,158,11,0.4); color: var(--amber); background: rgba(245,158,11,0.06); }
+.cta-chip.red { border-color: rgba(220,38,38,0.4); color: #f87171; background: rgba(220,38,38,0.06); }
+.cta-chip.green { border-color: rgba(22,163,74,0.4); color: var(--green-lt); background: rgba(22,163,74,0.06); }
+
+/* big score ring */
+.score-ring { flex-shrink: 0; }
+
+/* ─── SCORE CARDS ─── */
+.score-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1px; background: var(--border); border: 1px solid var(--border);
+}
+.score-card {
+  background: var(--surface2); padding: 22px 24px;
+  position: relative; overflow: hidden;
+}
+.score-card::before {
+  content: ''; position: absolute; top: 0; left: 0;
+  width: 100%; height: 2px;
+}
+.score-card.excellent::before { background: var(--green); }
+.score-card.good::before { background: var(--amber); }
+.score-card.weak::before { background: var(--orange); }
+.score-card.poor::before { background: var(--red); }
+.sc-label { font-size: 12px; color: var(--text-dim); margin-bottom: 8px; }
+.sc-num {
+  font-family: var(--font-mono); font-size: 40px;
+  font-weight: 500; line-height: 1;
+}
+.sc-bar { height: 2px; background: var(--border2); margin: 10px 0 6px; }
+.sc-bar-fill { height: 100%; width: 0; transition: width 1.4s cubic-bezier(.4,0,.2,1); }
+.sc-status {
+  font-family: var(--font-mono); font-size: 9px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+
+/* ─── CALLOUT BOXES ─── */
+.callout {
+  padding: 16px 20px; border-left: 3px solid;
+  margin-bottom: 12px;
+}
+.callout-red { border-color: var(--red); background: rgba(220,38,38,0.07); }
+.callout-amber { border-color: var(--amber); background: rgba(245,158,11,0.07); }
+.callout-green { border-color: var(--green); background: rgba(22,163,74,0.07); }
+.callout-orange { border-color: var(--orange); background: rgba(234,88,12,0.07); }
+.callout-title {
+  font-family: var(--font-head); font-weight: 700;
+  font-size: 14px; margin-bottom: 4px;
+}
+.callout-red .callout-title { color: #f87171; }
+.callout-amber .callout-title { color: var(--amber); }
+.callout-green .callout-title { color: var(--green-lt); }
+.callout-orange .callout-title { color: #fb923c; }
+.callout-body { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+
+/* ─── ISSUE CARDS ─── */
+.issues-list { display: flex; flex-direction: column; gap: 6px; }
+.issue {
+  display: grid; grid-template-columns: 36px 1fr auto;
+  gap: 12px; align-items: start;
+  padding: 14px 16px; background: var(--surface2);
+  border: 1px solid var(--border); position: relative;
+  overflow: hidden;
+}
+.issue::before {
+  content: ''; position: absolute; left: 0; top: 0;
+  width: 3px; height: 100%;
+}
+.issue.critical::before { background: repeating-linear-gradient(-45deg, var(--red), var(--red) 4px, #1a0808 4px, #1a0808 8px); }
+.issue.high::before { background: var(--orange); }
+.issue.medium::before { background: var(--yellow); }
+.issue.low::before { background: var(--text-muted); }
+.issue-num {
+  font-family: var(--font-mono); font-size: 11px;
+  color: var(--text-muted); padding-top: 2px;
+}
+.issue-content {}
+.issue-title { font-weight: 600; font-size: 14px; color: var(--text); margin-bottom: 3px; }
+.issue-desc { font-size: 12px; color: var(--text-dim); line-height: 1.55; }
+.issue-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+.issue-time {
+  font-family: var(--font-mono); font-size: 10px;
+  color: var(--text-muted); white-space: nowrap;
+}
+.issue-impact {
+  font-family: var(--font-mono); font-size: 10px;
+  padding: 2px 7px;
+}
+
+/* ─── BADGES / TAGS ─── */
+.badge {
+  display: inline-block; font-family: var(--font-mono);
+  font-size: 10px; padding: 2px 8px; font-weight: 500;
+  letter-spacing: 0.06em;
+}
+.badge-red { background: rgba(220,38,38,0.18); color: #f87171; }
+.badge-orange { background: rgba(234,88,12,0.18); color: #fb923c; }
+.badge-amber { background: rgba(245,158,11,0.18); color: var(--amber); }
+.badge-green { background: rgba(22,163,74,0.18); color: var(--green-lt); }
+.badge-gray { background: rgba(107,114,128,0.18); color: #9ca3af; }
+.badge-blue { background: rgba(37,99,235,0.18); color: #60a5fa; }
+
+/* ─── TABLES ─── */
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead { background: var(--surface3); }
+th {
+  padding: 10px 14px; text-align: left;
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text-muted); font-weight: 400; white-space: nowrap;
+}
+td { padding: 11px 14px; border-bottom: 1px solid var(--border); color: var(--text-dim); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(255,255,255,0.02); }
+.tr-star td { background: rgba(245,158,11,0.06) !important; }
+.tr-star td:first-child { border-left: 2px solid var(--amber); }
+.tr-win td { background: rgba(22,163,74,0.05) !important; }
+.tr-win td:first-child { border-left: 2px solid var(--green); }
+.tr-critical td { background: rgba(220,38,38,0.05) !important; }
+.tr-critical td:first-child { border-left: 2px solid var(--red); }
+.td-key { color: var(--text); font-weight: 500; }
+.td-mono { font-family: var(--font-mono); }
+.td-pos-bad { font-family: var(--font-mono); color: #f87171; }
+.td-pos-good { font-family: var(--font-mono); color: var(--green-lt); }
+.td-pos-mid { font-family: var(--font-mono); color: var(--amber); }
+
+/* ─── CWV METERS ─── */
+.cwv-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+.cwv-card { background: var(--surface2); padding: 24px; }
+.cwv-abbr { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); letter-spacing: 0.12em; text-transform: uppercase; }
+.cwv-name { font-family: var(--font-head); font-weight: 700; font-size: 15px; color: #fff; margin: 4px 0 16px; }
+.cwv-val { font-family: var(--font-mono); font-size: 34px; font-weight: 500; line-height: 1; margin-bottom: 4px; }
+.cwv-target { font-size: 11px; color: var(--text-muted); margin-bottom: 14px; }
+.cwv-track { position: relative; height: 3px; background: var(--border2); margin-bottom: 10px; }
+.cwv-fill { position: absolute; top: 0; left: 0; height: 100%; width: 0; transition: width 1.6s ease; }
+.cwv-line { position: absolute; top: -4px; width: 1px; height: 11px; background: rgba(255,255,255,0.25); }
+.cwv-status { font-family: var(--font-mono); font-size: 10px; padding: 2px 8px; font-weight: 600; display: inline-block; }
+
+/* ─── ROADMAP ─── */
+.roadmap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+.phase { background: var(--surface2); padding: 24px; }
+.phase-num { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); letter-spacing: 0.12em; text-transform: uppercase; }
+.phase-title { font-family: var(--font-head); font-size: 20px; font-weight: 800; color: #fff; margin: 4px 0 2px; }
+.phase-time { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin-bottom: 6px; }
+.phase-result {
+  font-family: var(--font-mono); font-size: 12px; padding: 6px 10px;
+  border-left: 2px solid; margin-bottom: 16px;
+}
+.ph1 .phase-result { color: var(--green-lt); border-color: var(--green); background: rgba(22,163,74,0.07); }
+.ph2 .phase-result { color: var(--amber); border-color: var(--amber); background: rgba(245,158,11,0.07); }
+.ph3 .phase-result { color: #fb923c; border-color: var(--orange); background: rgba(234,88,12,0.07); }
+.phase-tasks { list-style: none; }
+.phase-tasks li {
+  display: flex; gap: 8px; padding: 5px 0;
+  font-size: 12px; color: var(--text-dim);
+  border-bottom: 1px solid var(--border);
+  align-items: flex-start; line-height: 1.4;
+}
+.phase-tasks li:last-child { border-bottom: none; }
+.pt-dot { color: var(--text-muted); flex-shrink: 0; font-family: var(--font-mono); font-size: 10px; margin-top: 2px; }
+.pt-time { margin-left: auto; font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); flex-shrink: 0; padding-left: 8px; }
+
+/* ─── REVENUE CALC ─── */
+.funnel-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0; align-items: stretch; }
+.funnel-col { background: var(--surface2); border: 1px solid var(--border); padding: 28px 24px; }
+.funnel-divider {
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; color: var(--amber); padding: 0 8px;
+}
+.funnel-label { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 16px; }
+.funnel-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.funnel-row:last-child { border-bottom: none; }
+.funnel-step { font-size: 13px; color: var(--text-dim); }
+.funnel-val { font-family: var(--font-mono); font-size: 13px; }
+.funnel-total {
+  margin-top: 16px; padding: 12px 16px;
+  border-left: 3px solid; font-family: var(--font-mono);
+}
+.funnel-col.before .funnel-total { border-color: var(--red); background: rgba(220,38,38,0.07); color: #f87171; }
+.funnel-col.after .funnel-total { border-color: var(--green); background: rgba(22,163,74,0.07); color: var(--green-lt); }
+
+/* ─── CONTENT RECS ─── */
+.content-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.content-card {
+  background: var(--surface2); border: 1px solid var(--border);
+  padding: 20px;
+}
+.content-card-tag { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px; }
+.content-card-title { font-family: var(--font-head); font-weight: 700; font-size: 15px; color: #fff; margin-bottom: 8px; line-height: 1.3; }
+.content-card-body { font-size: 12px; color: var(--text-dim); line-height: 1.6; }
+.content-card-meta { display: flex; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+
+/* ─── COMPETITOR TABLE ─── */
+.comp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+.comp-card { background: var(--surface2); padding: 20px; }
+.comp-name { font-family: var(--font-head); font-weight: 700; font-size: 15px; color: #fff; margin-bottom: 4px; }
+.comp-type { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); margin-bottom: 12px; }
+.comp-row { display: flex; justify-content: space-between; font-size: 12px; padding: 4px 0; border-bottom: 1px solid var(--border); }
+.comp-row:last-child { border-bottom: none; }
+.comp-key { color: var(--text-muted); }
+.comp-val { color: var(--text-dim); font-family: var(--font-mono); font-size: 11px; }
+
+/* ─── SECTION DIVIDER ─── */
+.divider { height: 1px; background: var(--border); margin: 28px 0; }
+
+/* ─── TWO COLUMN ─── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+/* ─── STAT BLOCKS ─── */
+.stat-block {
+  background: var(--surface2); border: 1px solid var(--border);
+  padding: 20px 22px;
+}
+.stat-label { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+.stat-val { font-family: var(--font-mono); font-size: 36px; font-weight: 500; line-height: 1; }
+.stat-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+/* ─── PAGE NUMBER ─── */
+.slide-pg {
+  position: absolute; bottom: 18px; right: 24px;
+  font-family: var(--font-mono); font-size: 10px; color: var(--border2);
+  z-index: 2;
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.anim { opacity: 0; animation: fadeUp 0.5s ease forwards; }
+.a1 { animation-delay: .05s; } .a2 { animation-delay: .15s; }
+.a3 { animation-delay: .25s; } .a4 { animation-delay: .35s; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 860px) {
+  .slides { padding: 0 12px 60px; }
+  .slide-inner { padding: 28px 24px; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .score-ring { display: none; }
+  .score-grid { grid-template-columns: repeat(2, 1fr); }
+  .cwv-row { grid-template-columns: 1fr; }
+  .roadmap-grid { grid-template-columns: 1fr; }
+  .funnel-grid { grid-template-columns: 1fr; }
+  .funnel-divider { display: none; }
+  .two-col { grid-template-columns: 1fr; }
+  .three-col { grid-template-columns: 1fr; }
+  .comp-grid { grid-template-columns: 1fr; }
+  .content-grid { grid-template-columns: 1fr; }
+  .hero-h1 { font-size: 36px; }
+  .topbar { padding: 0 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar no-print">
+  <div class="topbar-left">
+    <div class="topbar-logo">Rooftop Relief</div>
+    <div class="topbar-sep">|</div>
+    <div class="topbar-label">SEO Meeting — March 10, 2026</div>
+  </div>
+  <div class="topbar-right">
+    <div class="topbar-score">Health Score: <span>68</span>/100</div>
+    <button class="btn-print" onclick="window.print()">⬇ Print / PDF</button>
+  </div>
+</div>
+
+<div class="slides">
+
+<!-- ════════════════════════════════════════
+     SLIDE 1 — COVER
+════════════════════════════════════════ -->
+<div class="slide hero-slide">
+  <div class="slide-inner">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow anim a1">Comprehensive SEO Audit · March 10, 2026</div>
+        <div class="hero-h1 anim a2">Your SEO:<br><em>The Full Picture</em></div>
+        <div class="hero-desc anim a3">
+          Every audit finding, content recommendation, technical fix, and growth opportunity — compiled from 7 specialized reports run on rooftoprelief.com.
+        </div>
+        <div class="hero-meta-row anim a3">
+          <div class="hero-meta-item">
+            <div class="hero-meta-label">Website</div>
+            <div class="hero-meta-val">rooftoprelief.com</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="hero-meta-label">Business</div>
+            <div class="hero-meta-val">Local Roofing Contractor</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="hero-meta-label">Location</div>
+            <div class="hero-meta-val">Loveland, OH (Cincinnati Metro)</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="hero-meta-label">Audit Date</div>
+            <div class="hero-meta-val">March 7–10, 2026</div>
+          </div>
+        </div>
+        <div class="hero-cta-bar anim a4">
+          <div class="cta-chip red">22 issues identified</div>
+          <div class="cta-chip amber">68/100 health score</div>
+          <div class="cta-chip green">6–8× traffic opportunity</div>
+        </div>
+      </div>
+      <div class="score-ring anim a2">
+        <svg width="180" height="180" viewBox="0 0 180 180">
+          <circle cx="90" cy="90" r="75" fill="none" stroke="#222" stroke-width="10"/>
+          <circle cx="90" cy="90" r="75" fill="none" stroke="#f59e0b"
+            stroke-width="10" stroke-linecap="butt"
+            stroke-dasharray="471" stroke-dashoffset="150"
+            transform="rotate(-90 90 90)"
+            style="filter:drop-shadow(0 0 8px rgba(245,158,11,.5))"/>
+          <text x="90" y="86" text-anchor="middle" fill="#f59e0b" font-size="42" font-family="DM Mono,monospace" font-weight="500">68</text>
+          <text x="90" y="106" text-anchor="middle" fill="#6b7280" font-size="12" font-family="DM Mono,monospace">/100</text>
+          <text x="90" y="122" text-anchor="middle" fill="#6b7280" font-size="10" font-family="DM Sans,sans-serif">Health Score</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="slide-pg">1 / 12</div>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     SLIDE 2 — SCOREBOARD
+════════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-tag"><span>02</span> — Scorecard</div>
+    <div class="slide-title">Where You Stand Today</div>
+    <div class="slide-subtitle">6 dimensions audited by specialized subagents — overall health: 68/100</div>
+
+    <div class="score-grid">
+      <div class="score-card excellent">
+        <div class="sc-label">Schema Markup</div>
+        <div class="sc-num" style="color:#4ade80" data-target="95">0</div>
+        <div class="sc-bar"><div class="sc-bar-fill" data-width="95" style="background:var(--green)"></div></div>
+        <div class="sc-status" style="color:#4ade80">⭐ Excellent — world-class for local roofing</div>
+      </div>
+      <div class="score-card good">
+        <div class="sc-label">Technical SEO</div>
+        <div class="sc-num" style="color:var(--amber)" data-target="78">0</div>
+        <div class="sc-bar"><div class="sc-bar-fill" data-width="78" style="background:var(--amber)"></div></div>
+        <div class="sc-status" style="color:var(--amber)">✅ Good — strong foundation</div>
+      </div>
+      <div class="score-card good">
+        <div class="sc-label">Local SEO</div>
+        <div class="sc-num" style="color:var(--amber)" data-target="72">0</div>
+        <div class="sc-bar"><div class="sc-bar-fill" data-width="72" style="background:var(--amber)"></div></div>
+        <div class="sc-status" style="color:var(--amber)">✅ Strong — reviews &amp; citations solid</div>
+      </div>
+      <div class="score-card weak">
+        <div class="sc-label">E-E-A-T Signals</div>
+        <div class="sc-num" style="color:#fb923c" data-target="62">0</div>
+        <div class="sc-bar"><div class="sc-bar-fill" data-width="62" style="background:var(--orange)"></div></div>
+        <div class="sc-status" style="color:#fb923c">⚠️ Weak — needs content depth</div>
+      </div>
+      <div class="score-card weak">
+        <div class="sc-label">Content Quality</div>
+        <div class="sc-num" style="color:#fb923c" data-target="58">0</div>
+        <div class="sc-bar"><div class="sc-bar-fill" data-width="58" style="background:var(--orange)"></div></div>
+        <div class="sc-status" style="color:#fb923c">⚠️ Weak — pages too thin</div>
+      </div>
+      <div class="score-card poor">
+        <div class="sc-label">Core Web Vitals</div>
+        <div class="sc-num" style="color:#f87171" data-target="42">0</div>
+        <div class="sc-bar"><div class="sc-bar-fill" data-width="42" style="background:var(--red)"></div></div>
+        <div class="sc-status" style="color:#f87171">🔴 Poor — #1 ranking blocker</div>
+      </div>
+    </div>
+
+    <div style="margin-top:20px;">
+      <div class="callout callout-green">
+        <div class="callout-title">What's Working Well</div>
+        <div class="callout-body">⭐ Schema markup is world-class (95/100) · 4.9★ rating with 95+ reviews · Owens Corning Platinum Preferred · Strong URL structure · BBB Accredited · HTTPS with Cloudflare · Server-side rendered (not a JS crawling risk)</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-pg">2 / 12</div>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     SLIDE 3 — GSC DATA (The Hard Truth)
+════════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-tag"><span>03</span> — Google Search Console</div>
+    <div class="slide-title">What Google Data Actually Shows</div>
+    <div class="slide-subtitle">Last 3 months of Search Console data — 226 total clicks, only 53/month from non-brand searches</div>
+
+    <div class="two-col" style="margin-bottom:20px;">
+      <div class="callout callout-red">
+        <div class="callout-title">The Hard Truth</div>
+        <div class="callout-body">Your site is paying <strong style="color:#f87171">$4,000/month</strong> for SEO. Over 3 months ($12,000 spent), the site received only <strong style="color:#f87171">~226 total clicks</strong> — and 68 of those were people who already knew your brand name. That leaves ~53 new organic visitors per month from strangers finding you on Google.</div>
+      </div>
+      <div class="callout callout-green">
+        <div class="callout-title">Proof It Can Work</div>
+        <div class="callout-body">The <strong style="color:#4ade80">/ice-dam-removal-cincinnati</strong> page ranks at position <strong style="color:#4ade80">9.48</strong> with a <strong style="color:#4ade80">2.31% CTR</strong>. That page was built right — specific, local, content-rich. Every other service page needs this same treatment. The capability is there.</div>
+      </div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Page</th><th>Clicks (3mo)</th><th>Impressions</th><th>Avg Position</th><th>CTR</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr class="tr-star">
+            <td class="td-key">/ Homepage</td>
+            <td class="td-mono" style="color:var(--amber)">82</td>
+            <td class="td-mono">13,213</td>
+            <td class="td-pos-bad">34.5</td>
+            <td class="td-mono">0.62%</td>
+            <td><span class="badge badge-orange">Needs Fix</span></td>
+          </tr>
+          <tr class="tr-critical">
+            <td class="td-key" style="color:#f87171">/emergency-roof-repair</td>
+            <td class="td-mono" style="color:#f87171">6</td>
+            <td class="td-mono" style="color:#f87171">8,838</td>
+            <td class="td-pos-bad">36.0</td>
+            <td class="td-mono" style="color:#f87171">0.07%</td>
+            <td><span class="badge badge-red">🔥 Top Priority</span></td>
+          </tr>
+          <tr class="tr-critical">
+            <td class="td-key">/roof-repair</td>
+            <td class="td-mono" style="color:#f87171">2</td>
+            <td class="td-mono">7,966</td>
+            <td class="td-pos-bad">36.0</td>
+            <td class="td-mono" style="color:#f87171">0.03%</td>
+            <td><span class="badge badge-red">Critical</span></td>
+          </tr>
+          <tr>
+            <td class="td-key">/storm-damage-roofing</td>
+            <td class="td-mono">1</td>
+            <td class="td-mono">2,799</td>
+            <td class="td-pos-bad">29.0</td>
+            <td class="td-mono">0.04%</td>
+            <td><span class="badge badge-orange">High</span></td>
+          </tr>
+          <tr>
+            <td class="td-key">/commercial-roofing</td>
+            <td class="td-mono">1</td>
+            <td class="td-mono">2,548</td>
+            <td class="td-pos-bad">37.0</td>
+            <td class="td-mono">0.04%</td>
+            <td><span class="badge badge-orange">High</span></td>
+          </tr>
+          <tr>
+            <td class="td-key">/service-areas/blue-ash-oh-roofer</td>
+            <td class="td-mono">1</td>
+            <td class="td-mono">2,076</td>
+            <td class="td-pos-mid">21.3</td>
+            <td class="td-mono">0.05%</td>
+            <td><span class="badge badge-amber">Closest to pg 1</span></td>
+          </tr>
+          <tr>
+            <td class="td-key">/service-areas/milford-ohio</td>
+            <td class="td-mono" style="color:var(--text-muted)">0</td>
+            <td class="td-mono">1,806</td>
+            <td class="td-pos-bad">29.1</td>
+            <td class="td-mono" style="color:var(--text-muted)">0%</td>
+            <td><span class="badge badge-orange">High</span></td>
+          </tr>
+          <tr class="tr-win">
+            <td class="td-key" style="color:#4ade80">/ice-dam-removal-cincinnati</td>
+            <td class="td-mono" style="color:#4ade80">35</td>
+            <td class="td-mono">1,515</td>
+            <td class="td-pos-good">15.87</td>
+            <td class="td-mono" style="color:#4ade80">2.31%</td>
+            <td><span class="badge badge-green">✓ Proof it works</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:14px;" class="callout callout-red">
+      <div class="callout-title">The /emergency-roof-repair Opportunity</div>
+      <div class="callout-body">8,838 impressions but only 6 clicks in 3 months. One keyword ("emergency roof repair cincinnati") is already ranking at <strong style="color:#f87171">position 9</strong> on page 1 — but the page is getting almost zero clicks because the title tag and meta description are generic duplicates. Fixing those two lines of text alone could 10× clicks from that single keyword.</div>
+    </div>
+
+    <div style="margin-top:12px;" class="callout callout-amber">
+      <div class="callout-title">Duplicate URL Problem (Found in GSC)</div>
+      <div class="callout-body">GSC shows multiple competing versions of key pages: /contact-us vs /contact-us/ · /service-areas/west-chester vs /west-chester-oh-roofer · /cincinnati vs /cincinnati-oh-roofer · /meet-the-team-2 vs /team vs /author/jerryvineyard · /roofing-services vs /roofing-services/ vs /services/roofing/. Each duplicate splits your ranking authority and prevents pages from stacking strength.</div>
+    </div>
+  </div>
+  <div class="slide-pg">3 / 12</div>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     SLIDE 4 — CORE WEB VITALS
+════════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-tag"><span>04</span> — Performance</div>
+    <div class="slide-title">Core Web Vitals: All Three Failing</div>
+    <div class="slide-subtitle">Google's page experience signals directly impact rankings — these are your #1 ranking blocker right now</div>
+
+    <div class="cwv-row" style="margin-bottom:20px;">
+      <div class="cwv-card">
+        <div class="cwv-abbr">LCP</div>
+        <div class="cwv-name">Largest Contentful Paint</div>
+        <div class="cwv-val" style="color:#f87171">4.5–5.0s</div>
+        <div class="cwv-target">Target: &lt;2.5s &nbsp;|&nbsp; Gap: −2.0–2.5s</div>
+        <div class="cwv-track">
+          <div class="cwv-fill" data-width="90" style="background:var(--red)"></div>
+          <div class="cwv-line" style="left:50%"></div>
+        </div>
+        <div class="cwv-status" style="background:rgba(220,38,38,.15);color:#f87171">FAILING</div>
+        <div style="margin-top:10px;font-size:11px;color:var(--text-muted)">Root causes: unoptimized hero image · 6 render-blocking scripts · 45 of 52 images missing lazy-load · React bundle not preloaded</div>
+      </div>
+      <div class="cwv-card">
+        <div class="cwv-abbr">INP</div>
+        <div class="cwv-name">Interaction to Next Paint</div>
+        <div class="cwv-val" style="color:#f87171">350–500ms</div>
+        <div class="cwv-target">Target: &lt;200ms &nbsp;|&nbsp; Gap: −150–300ms</div>
+        <div class="cwv-track">
+          <div class="cwv-fill" data-width="85" style="background:var(--red)"></div>
+          <div class="cwv-line" style="left:40%"></div>
+        </div>
+        <div class="cwv-status" style="background:rgba(220,38,38,.15);color:#f87171">FAILING</div>
+        <div style="margin-top:10px;font-size:11px;color:var(--text-muted)">Root causes: 6 render-blocking scripts on main thread · Google Maps API blocking · non-debounced address autocomplete · React hydration overhead</div>
+      </div>
+      <div class="cwv-card">
+        <div class="cwv-abbr">CLS</div>
+        <div class="cwv-name">Cumulative Layout Shift</div>
+        <div class="cwv-val" style="color:#fbbf24">0.15–0.25</div>
+        <div class="cwv-target">Target: &lt;0.1 &nbsp;|&nbsp; Gap: −0.05–0.15</div>
+        <div class="cwv-track">
+          <div class="cwv-fill" data-width="75" style="background:#ca8a04"></div>
+          <div class="cwv-line" style="left:30%"></div>
+        </div>
+        <div class="cwv-status" style="background:rgba(202,138,4,.15);color:#fbbf24">WARNING</div>
+        <div style="margin-top:10px;font-size:11px;color:var(--text-muted)">Root causes: 45 images missing width/height attributes · dynamically injected Roofle widget · Google Maps container without reserved space</div>
+      </div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Metric</th><th>Current</th><th>After Fixes</th><th>Target</th><th>Time to Fix</th><th>Expected Traffic Gain</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="td-key">LCP</td>
+            <td class="td-mono" style="color:#f87171">4.5–5.0s</td>
+            <td class="td-mono" style="color:var(--amber)">2.2–2.8s</td>
+            <td class="td-mono" style="color:#4ade80">&lt;2.5s</td>
+            <td class="td-mono">2–3 hrs</td>
+            <td><span class="badge badge-green">+20–30%</span></td>
+          </tr>
+          <tr>
+            <td class="td-key">INP</td>
+            <td class="td-mono" style="color:#f87171">350–500ms</td>
+            <td class="td-mono" style="color:var(--amber)">180–220ms</td>
+            <td class="td-mono" style="color:#4ade80">&lt;200ms</td>
+            <td class="td-mono">1–2 hrs</td>
+            <td><span class="badge badge-green">+10–15%</span></td>
+          </tr>
+          <tr>
+            <td class="td-key">CLS</td>
+            <td class="td-mono" style="color:#fbbf24">0.15–0.25</td>
+            <td class="td-mono" style="color:var(--amber)">0.05–0.10</td>
+            <td class="td-mono" style="color:#4ade80">&lt;0.1</td>
+            <td class="td-mono">30–45 min</td>
+            <td><span class="badge badge-amber">+5% CTR</span></td>
+          </tr>
+          <tr>
+            <td class="td-key">Perf Score</td>
+            <td class="td-mono" style="color:#f87171">42/100</td>
+            <td class="td-mono" style="color:var(--amber)">72–78/100</td>
+            <td class="td-mono" style="color:#4ade80">&gt;80/100</td>
+            <td class="td-mono">4–6 hrs total</td>
+            <td><span class="badge badge-green">Major boost</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="slide-pg">4 / 12</div>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     SLIDE 5 — CRITICAL ISSUES
+════════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-tag"><span>05</span> — Issues</div>
+    <div class="slide-title">Critical Issues — Fix This Week</div>
+    <div class="slide-subtitle">These 6 issues are directly suppressing rankings and clicks. Total fix time: 8–10 hours.</div>
+
+    <div class="issues-list">
+      <div class="issue critical">
+        <div class="issue-num">01</div>
+        <div class="issue-content">
+          <div class="issue-title">Core Web Vitals Failing — LCP 4.5s, INP 350ms, CLS 0.25</div>
+          <div class="issue-desc">All three Google performance signals are failing. This acts as a cap on rankings for competitive keywords. Add lazy loading to 45 images, add async/defer to 6 blocking scripts, compress hero image, add image dimensions.</div>
+        </div>
+        <div class="issue-right">
+          <div class="issue-time">3–4 hrs</div>
+          <span class="badge badge-green issue-impact">+30–40% traffic</span>
+        </div>
+      </div>
+      <div class="issue critical">
+        <div class="issue-num">02</div>
+        <div class="issue-content">
+          <div class="issue-title">Duplicate Meta Descriptions — All 21 Pages Share Identical Text</div>
+          <div class="issue-desc">Every page uses: "Rooftop Relief is a trusted roofing company in Cincinnati, OH…" This collapses CTR. Each page needs a unique, keyword-targeted description. Draft replacements are ready to copy-paste.</div>
+        </div>
+        <div class="issue-right">
+          <div class="issue-time">1.5 hrs</div>
+          <span class="badge badge-green issue-impact">+20–35% CTR</span>
+        </div>
+      </div>
+      <div class="issue critical">
+        <div class="issue-num">03</div>
+        <div class="issue-content">
+          <div class="issue-title">NAP Inconsistency — Old Address Still Live in Directories</div>
+          <div class="issue-desc">Old address (6975 S State Route 123, Morrow, OH) is still appearing in Yelp, YP, BBB, and others. Correct address is 1387 State Route 28, Loveland, OH 45140. Google cross-references these — mismatches suppress local Map Pack rankings.</div>
+        </div>
+        <div class="issue-right">
+          <div class="issue-time">1 hr</div>
+          <span class="badge badge-amber issue-impact">Local rankings</span>
+        </div>
+      </div>
+      <div class="issue critical">
+        <div class="issue-num">04</div>
+        <div class="issue-content">
+          <div class="issue-title">Duplicate OG Meta Tags on Homepage</div>
+          <div class="issue-desc">Multiple og:title, og:description, og:image tags on homepage. Social platforms pick unpredictably — usually the last/worst value. Remove duplicates, keep exactly one of each.</div>
+        </div>
+        <div class="issue-right">
+          <div class="issue-time">30 min</div>
+          <span class="badge badge-amber issue-impact">Social CTR</span>
+        </div>
+      </div>
+      <div class="issue critical">
+        <div class="issue-num">05</div>
+        <div class="issue-content">
+          <div class="issue-title">Only 13.5% of Images Have Lazy Loading (45 of 52 Missing)</div>
+          <div class="issue-desc">45 images load immediately on page load even if below the fold. This is a primary driver of the failing LCP score. Add loading="lazy" to all below-fold images. Keep the hero image loading eagerly.</div>
+        </div>
+        <div class="issue-right">
+          <div class="issue-time">2–3 hrs</div>
+          <span class="badge badge-green issue-impact">+20% speed</span>
+        </div>
+      </div>
+      <div class="issue critical">
+        <div class="issue-num">06</div>
+        <div class="issue-content">
+          <div class="issue-title">Thin Content — Service Pages 350 Words, Location Pages 250 Words</div>
+          <div class="issue-desc">Service pages need 800–1,000+ words. Location pages need 600–800 words of locally unique content. The ice dam page proves this works — it ranks position 15 because it's specific and content-rich. Every service page needs the same treatment.</div>
+        </div>
+        <div class="issue-right">
+          <div class="issue-time">20+ hrs</div>
+          <span class="badge badge-green issue-impact">+40–60% long-term</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-pg">5 / 12</div>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     SLIDE 6 — HIGH + MEDIUM ISSUES
+════════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-tag"><span>06</span> — Issues Continued</div>
+    <div class="slide-title">High &amp; Medium Priority Issues</div>
+    <div class="slide-subtitle">Fix high-priority items within 1 week. Medium priority within 1 month.</div>
+
+    <div style="margin-bottom:8px;">
+      <div style="font-family:var(--font-mono);font-size:10px;color:var(--orange);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;">High Priority — Fix Within 1 Week</div>
+    </div>
+    <div class="issues-list" style="margin-bottom:20px;">
+      <div class="issue high">
+        <div class="issue-num">07</div>
+        <div class="issue-content">
+          <div class="issue-title">Missing Security Headers — CSP, X-Frame-Options, Permissions-Policy</div>
+          <div class="issue-desc">Three security headers are missing. Add via Cloudflare Transform Rules (30 minutes, no code). Affects E-E-A-T trustworthiness signals.</div>
+        </div>
+        <div class="issue-right"><div class="issue-time">1 hr</div></div>
+      </div>
+      <div class="issue high">
+        <div class="issue-num">08</div>
+        <div class="issue-content">
+          <div class="issue-title">Zero Blog Content — Missing 9,900 Vol/Mo Keyword</div>
+          <div class="issue-desc">"How much does roof replacement cost" gets 9,900 searches/month at Medium difficulty and you have zero content targeting it. First two blog posts: (1) Cost Guide, (2) Signs You Need a New Roof.</div>
+        </div>
+        <div class="issue-right"><div class="issue-time">Ongoing</div><span class="badge badge-green issue-impact">9,900 vol/mo</span></div>
+      </div>
+      <div class="issue high">
+        <div class="issue-num">09</div>
+        <div class="issue-content">
+          <div class="issue-title">6 Render-Blocking Scripts Preventing Fast Page Render</div>
+          <div class="issue-desc">Add async to analytics scripts, defer to Roofle widget, lazy-load Google Maps on scroll. Can be done alongside the lazy loading fix.</div>
+        </div>
+        <div class="issue-right"><div class="issue-time">1–2 hrs</div></div>
+      </div>
+      <div class="issue high">
+        <div class="issue-num">10</div>
+        <div class="issue-content">
+          <div class="issue-title">Missing AI Crawler Rules in robots.txt</div>
+          <div class="issue-desc">Add explicit Allow rules for GPTBot, ClaudeBot, PerplexityBot to appear in ChatGPT Search, Perplexity, and AI Overviews.</div>
+        </div>
+        <div class="issue-right"><div class="issue-time">30 min</div></div>
+      </div>
+      <div class="issue high">
+        <div class="issue-num">11</div>
+        <div class="issue-content">
+          <div class="issue-title">Sitemap Missing Lastmod Dates + Deprecated changefreq Tags</div>
+          <div class="issue-desc">No &lt;lastmod&gt; dates reduces crawl prioritization. changefreq is ignored by Google but adds noise. Fix both in one pass.</div>
+        </div>
+        <div class="issue-right"><div class="issue-time">30 min</div></div>
+      </div>
+      <div class="issue high">
+        <div class="issue-num">12</div>
+        <div class="issue-content">
+          <div class="issue-title">Weak E-E-A-T — Experience Score 52/100</div>
+          <div class="issue-desc">No case studies, no team credentials displayed, no first-hand project documentation, generic service descriptions. Google's Dec 2025 QRG update requires demonstrated experience for competitive queries.</div>
+        </div>
+        <div class="issue-right"><div class="issue-time">Ongoing</div></div>
+      </div>
+    </div>
+
+    <div style="font-family:var(--font-mono);font-size:10px;color:var(--yellow);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;">Medium Priority — Fix Within 1 Month</div>
+    <div class="issues-list">
+      <div class="issue medium">
+        <div class="issue-num">13</div>
+        <div class="issue-content">
+          <div class="issue-title">12 Missing Location Pages</div>
+          <div class="issue-desc">Fairfield, Hamilton, Liberty Township, Indian Hill, Hyde Park, Oakley, Norwood, Sharonville, Madeira, Mariemont, Springdale, Finneytown — each a low-competition local keyword opportunity. Build 4/month.</div>
+        </div>
+        <div class="issue-right"><div class="issue-time">4/month</div><span class="badge badge-amber issue-impact">+60 keywords</span></div>
+      </div>
+      <div class="issue medium">
+        <div class="issue-num">14</div>
+        <div class="issue-content">
+          <div class="issue-title">No FAQPage Schema — Missing AI Overviews &amp; Featured Snippets</div>
+          <div class="issue-desc">Add FAQPage JSON-LD to every service page with 5–8 real homeowner questions. Enables Google AI Overviews, ChatGPT citations, and People Also Ask box features.</div>
+        </div>
+        <div class="issue-right"><div class="issue-time">2 hrs</div><span class="badge badge-blue issue-impact">AI Overviews</span></div>
+      </div>
+      <div class="issue medium">
+        <div class="issue-num">15–18</div>
+        <div class="issue-content">
+          <div class="issue-title">Disallowed Pages Return 200 · Low GBP Posting · Missing Review Schema · Deprecated Sitemap Tags</div>
+          <div class="issue-desc">Disallowed pages should return 410. Google Business Profile needs 2 posts/week. Add Review schema to top 5 service pages (star ratings in SERPs = +15–30% CTR). Remove changefreq from sitemap.</div>
+        </div>
+        <div class="issue-right"><div class="issue-time">3–4 hrs</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-pg">6 / 12</div>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     SLIDE 7 — E-E-A-T & CONTENT
+════════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-tag"><span>07</span> — Content &amp; E-E-A-T</div>
+    <div class="slide-title">Content Quality &amp; E-E-A-T Analysis</div>
+    <div class="slide-subtitle">Google's Quality Raters Guideline (Dec 2025) evaluates Experience, Expertise, Authoritativeness, and Trustworthiness for all competitive roofing queries</div>
+
+    <div class="tbl-wrap" style="margin-bottom:20px;">
+      <table>
+        <thead><tr><th>E-E-A-T Factor</th><th>Score</th><th>Status</th><th>Key Gaps</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="td-key">Experience</td>
+            <td class="td-mono" style="color:#f87171">52/100</td>
+            <td><span class="badge badge-red">Weak</span></td>
+            <td style="font-size:12px">No case studies, no before/after docs, no first-hand project data</td>
+          </tr>
+          <tr>
+            <td class="td-key">Expertise</td>
+            <td class="td-mono" style="color:#fb923c">58/100</td>
+            <td><span class="badge badge-orange">Weak</span></td>
+            <td style="font-size:12px">No team bios, no credentials, no technical depth on service pages</td>
+          </tr>
+          <tr>
+            <td class="td-key">Authoritativeness</td>
+            <td class="td-mono" style="color:var(--amber)">72/100</td>
+            <td><span class="badge badge-amber">Good</span></td>
+            <td style="font-size:12px">Strong reviews, BBB, Owens Corning. Missing: NRCA membership, local press</td>
+          </tr>
+          <tr>
+            <td class="td-key">Trustworthiness</td>
+            <td class="td-mono" style="color:var(--amber)">78/100</td>
+            <td><span class="badge badge-amber">Good</span></td>
+            <td style="font-size:12px">NAP inconsistency, missing privacy policy, no pricing transparency</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-bottom:14px;font-family:var(--font-mono);font-size:10px;color:var(--text-muted);letter-spacing:.1em;text-transform:uppercase;">Content Depth Gap — Current vs Required</div>
+    <div class="tbl-wrap" style="margin-bottom:20px;">
+      <table>
+        <thead><tr><th>Page Type</th><th>Current Words</th><th>Required</th><th>Gap</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr class="tr-critical"><td class="td-key">/emergency-roof-repair</td><td class="td-mono" style="color:#f87171">~350</td><td class="td-mono">800+</td><td class="td-mono" style="color:#f87171">−57%</td><td><span class="badge badge-red">Fix First</span></td></tr>
+          <tr class="tr-critical"><td class="td-key">/roof-repair</td><td class="td-mono" style="color:#f87171">~350</td><td class="td-mono">800+</td><td class="td-mono" style="color:#f87171">−57%</td><td><span class="badge badge-red">Fix First</span></td></tr>
+          <tr class="tr-critical"><td class="td-key">/roof-replacement</td><td class="td-mono" style="color:#f87171">~400</td><td class="td-mono">800+</td><td class="td-mono" style="color:#f87171">−50%</td><td><span class="badge badge-red">Fix First</span></td></tr>
+          <tr><td class="td-key">Location pages (10)</td><td class="td-mono" style="color:#f87171">~250</td><td class="td-mono">600+</td><td class="td-mono" style="color:#f87171">−58%</td><td><span class="badge badge-orange">High</span></td></tr>
+          <tr><td class="td-key">/commercial-roofing</td><td class="td-mono" style="color:#f87171">~350</td><td class="td-mono">800+</td><td class="td-mono" style="color:#f87171">−56%</td><td><span class="badge badge-orange">High</span></td></tr>
+          <tr class="tr-win"><td class="td-key">/ice-dam-removal-cincinnati</td><td class="td-mono" style="color:#4ade80">~700</td><td class="td-mono">600+</td><td class="td-mono" style="color:#4ade80">✓ Met</td><td><span class="badge badge-green">Working</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="content-grid">
+      <div class="content-card">
+        <div class="content-card-tag" style="color:#fb923c">What's Missing — Experience</div>
+        <div class="content-card-title">Case Studies &amp; Project Documentation</div>
+        <div class="content-card-body">No before/after project write-ups. No cost/timeline case studies. No location-specific project mentions ("We replaced 47 roofs in Milford since 2019"). No video walkthroughs. The company has the experience — it's just not documented in content.</div>
+      </div>
+      <div class="content-card">
+        <div class="content-card-tag" style="color:#fb923c">What's Missing — Expertise</div>
+        <div class="content-card-title">Team Credentials &amp; Technical Depth</div>
+        <div class="content-card-body">No team bios with certifications. Service pages say "we do roof repair" instead of explaining why 40% of roofs have hidden structural damage, the physics of ice dams, or the difference between architectural and 3-tab shingles. Depth = expertise signals.</div>
+      </div>
+      <div class="content-card">
+        <div class="content-card-tag" style="color:var(--amber)">AI Citation Readiness: 45/100</div>
+        <div class="content-card-title">Not Optimized for AI Search</div>
+        <div class="content-card-body">ChatGPT, Perplexity, and AI Overviews need: quotable stats, Q&amp;A structure (FAQPage schema), author attribution, publication dates, and cited sources. None of these are currently present. Fix: add FAQPage schema + content depth.</div>
+      </div>
+      <div class="content-card">
+        <div class="content-card-tag" style="color:#4ade80">Trustworthiness Wins</div>
+        <div class="content-card-title">Strong Foundation to Build On</div>
+        <div class="content-card-body">4.9★ / 95+ reviews · BBB Accredited · Owens Corning Platinum Preferred (fewer than 1% of contractors achieve this) · HTTPS · Physical address visible. These are strong signals — they just need to be amplified through better content structure.</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-pg">7 / 12</div>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     SLIDE 8 — SCHEMA
+════════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-tag"><span>08</span> — Schema &amp; Structured Data</div>
+    <div class="slide-title">Schema Markup: The One Bright Spot</div>
+    <div class="slide-subtitle">95/100 — world-class for a local roofing business. And there are still 4 missing schema types that could unlock AI Overviews and richer SERP features.</div>
+
+    <div class="two-col" style="margin-bottom:20px;">
+      <div>
+        <div style="font-family:var(--font-mono);font-size:10px;color:#4ade80;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;">Already Implemented ✅</div>
+        <div class="callout callout-green" style="margin-bottom:8px;">
+          <div class="callout-body">LocalBusiness schema (complete with address, phone, geo coordinates) · AggregateRating 4.9★ / 95 reviews · Service catalog (8 services) · Area Served (10 cities) · Organization · JSON-LD format (Google's preferred) · Owens Corning partnership signal · Price range $$</div>
+        </div>
+        <div class="callout callout-green">
+          <div class="callout-body"><strong style="color:#4ade80">Why this matters:</strong> This schema is why you appear in the Google local pack and knowledge panel. It's the foundation for AI search citations. Competitors likely don't have this — it's a real competitive advantage.</div>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:var(--font-mono);font-size:10px;color:#f87171;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;">Still Missing — Add These Next</div>
+        <div class="issues-list">
+          <div class="issue critical" style="border:none;background:var(--surface3)">
+            <div class="issue-num">1</div>
+            <div class="issue-content"><div class="issue-title" style="font-size:13px;">FAQPage Schema</div><div class="issue-desc">Enables Google AI Overviews, People Also Ask boxes, ChatGPT citations. 15 min per page.</div></div>
+            <div class="issue-right"><span class="badge badge-red">Critical</span></div>
+          </div>
+          <div class="issue high" style="border:none;background:var(--surface3)">
+            <div class="issue-num">2</div>
+            <div class="issue-content"><div class="issue-title" style="font-size:13px;">Review Schema (Individual)</div><div class="issue-desc">Add to /reviews page. Enables star ratings in SERPs for specific pages = +15–30% CTR.</div></div>
+            <div class="issue-right"><span class="badge badge-orange">High</span></div>
+          </div>
+          <div class="issue high" style="border:none;background:var(--surface3)">
+            <div class="issue-num">3</div>
+            <div class="issue-content"><div class="issue-title" style="font-size:13px;">BreadcrumbList (Expand)</div><div class="issue-desc">Expand to all service and location pages. Displays breadcrumbs in SERPs instead of raw URL.</div></div>
+            <div class="issue-right"><span class="badge badge-orange">High</span></div>
+          </div>
+          <div class="issue medium" style="border:none;background:var(--surface3)">
+            <div class="issue-num">4</div>
+            <div class="issue-content"><div class="issue-title" style="font-size:13px;">Article / BlogPosting Schema</div><div class="issue-desc">Add to future blog posts. Enables article rich results and author attribution for E-E-A-T.</div></div>
+            <div class="issue-right"><span class="badge badge-amber">Medium</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout callout-amber">
+      <div class="callout-title">FAQPage Schema Example (Copy-Paste Ready)</div>
+      <div class="callout-body" style="font-family:var(--font-mono);font-size:11px;color:#9ca3af;line-height:1.8;margin-top:6px;">
+        {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does roof replacement cost in Cincinnati?","acceptedAnswer":{"@type":"Answer","text":"Asphalt shingle roof replacement in Cincinnati costs $8,000–$15,000 for most residential homes. Metal roofing costs 20–40% more but lasts 50+ years. We provide free estimates after inspection."}},{"@type":"Question","name":"Do you work with insurance claims?","acceptedAnswer":{"@type":"Answer","text":"Yes — we handle all documentation, claims submission, and insurer negotiations for storm and hail damage. Free inspection to assess damage."}}]}
+      </div>
+    </div>
+  </div>
+  <div class="slide-pg">8 / 12</div>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     SLIDE 9 — KEYWORDS
+════════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-tag"><span>09</span> — Keyword Research</div>
+    <div class="slide-title">Keyword Opportunities</div>
+    <div class="slide-subtitle">150+ keywords researched. Top opportunities by tier — from quick local wins to high-volume blog targets.</div>
+
+    <div style="font-family:var(--font-mono);font-size:10px;color:#f87171;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;">Tier 1 — Money Keywords (Direct Revenue)</div>
+    <div class="tbl-wrap" style="margin-bottom:16px;">
+      <table>
+        <thead><tr><th>Keyword</th><th>Vol/mo</th><th>Difficulty</th><th>Current Position</th><th>Target</th><th>Opportunity</th></tr></thead>
+        <tbody>
+          <tr class="tr-star"><td class="td-key">how much does roof replacement cost</td><td class="td-mono" style="color:var(--amber)">9,900</td><td><span class="badge badge-amber">Medium</span></td><td class="td-mono td-pos-bad">Not ranking</td><td class="td-mono td-pos-good">Top 5 blog</td><td><span class="badge badge-amber">MASSIVE</span></td></tr>
+          <tr><td class="td-key">roof replacement cincinnati</td><td class="td-mono">1,300</td><td><span class="badge badge-red">Very High</span></td><td class="td-mono td-pos-bad">20–30</td><td class="td-mono">Top 10</td><td><span class="badge badge-orange">High</span></td></tr>
+          <tr><td class="td-key">does homeowners insurance cover roof</td><td class="td-mono">1,900</td><td><span class="badge badge-amber">Medium</span></td><td class="td-mono td-pos-bad">Not ranking</td><td class="td-mono">Top 10 blog</td><td><span class="badge badge-orange">High</span></td></tr>
+          <tr><td class="td-key">how long does a roof last</td><td class="td-mono">1,200</td><td><span class="badge badge-amber">Medium</span></td><td class="td-mono td-pos-bad">Not ranking</td><td class="td-mono">Top 5 blog</td><td><span class="badge badge-orange">High</span></td></tr>
+          <tr><td class="td-key">roof repair cincinnati ohio</td><td class="td-mono">590</td><td><span class="badge badge-orange">High</span></td><td class="td-mono td-pos-bad">36</td><td class="td-mono">Top 10</td><td><span class="badge badge-orange">High</span></td></tr>
+          <tr><td class="td-key">emergency roof repair cincinnati</td><td class="td-mono">210</td><td><span class="badge badge-amber">Medium</span></td><td class="td-mono td-pos-bad">36 (pg 1 for 1 keyword)</td><td class="td-mono">Top 5</td><td><span class="badge badge-red">Critical</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="font-family:var(--font-mono);font-size:10px;color:var(--amber);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;">Tier 2 — Location Keywords (22 Cities Total)</div>
+    <div class="tbl-wrap" style="margin-bottom:16px;">
+      <table>
+        <thead><tr><th>City</th><th>Primary Keyword</th><th>Vol/mo</th><th>Current Position</th><th>Page Status</th></tr></thead>
+        <tbody>
+          <tr class="tr-win"><td class="td-key">Loveland (HQ)</td><td>roof replacement loveland ohio</td><td class="td-mono">320</td><td class="td-mono td-pos-mid">4–6</td><td><span class="badge badge-green">Exists — push to #1</span></td></tr>
+          <tr><td class="td-key">Cincinnati</td><td>roofing company cincinnati ohio</td><td class="td-mono">880</td><td class="td-mono td-pos-bad">26</td><td><span class="badge badge-orange">Thin — expand</span></td></tr>
+          <tr><td class="td-key">Blue Ash</td><td>roofing company blue ash ohio</td><td class="td-mono">90</td><td class="td-mono td-pos-mid">21.3</td><td><span class="badge badge-amber">Closest to pg 1</span></td></tr>
+          <tr><td class="td-key">West Chester</td><td>roofing company west chester ohio</td><td class="td-mono">260</td><td class="td-mono td-pos-bad">~25</td><td><span class="badge badge-orange">Thin — expand</span></td></tr>
+          <tr class="tr-critical"><td class="td-key">Fairfield, Hamilton, Liberty Twp…</td><td>roofing company [city] ohio</td><td class="td-mono">40–170</td><td class="td-mono td-pos-bad">Not ranking</td><td><span class="badge badge-red">No page — build 12</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout-amber">
+      <div class="callout-title">Location Page Math</div>
+      <div class="callout-body">10 existing pages × 3 keywords each = 30 location keywords. Add 12 new cities = 36 more targets. <strong style="color:var(--amber)">Total: 60+ location keywords, most with low competition.</strong> Each properly built page (600–800 unique words) can realistically rank top 5 in its city within 60–90 days. At Medium difficulty with no real competition, these are the fastest wins available.</div>
+    </div>
+  </div>
+  <div class="slide-pg">9 / 12</div>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     SLIDE 10 — CONTENT ROADMAP
+════════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-tag"><span>10</span> — Content Strategy</div>
+    <div class="slide-title">Content Calendar &amp; Recommendations</div>
+    <div class="slide-subtitle">Q1–Q2 2026 content plan with exact titles, target keywords, and expected impact</div>
+
+    <div class="content-grid" style="margin-bottom:20px;">
+      <div class="content-card">
+        <div class="content-card-tag" style="color:#f87171">March — Immediate</div>
+        <div class="content-card-title">Homepage + /roof-replacement Rewrite</div>
+        <div class="content-card-body">Both pages need 800–1,000+ words. Target: "roofing company loveland ohio" and "roof replacement loveland ohio." Add process section, case study, FAQ with schema, Owens Corning explanation, warranty details, pricing transparency.</div>
+        <div class="content-card-meta"><span class="badge badge-red">Critical</span><span class="badge badge-amber">800–1,000 words</span></div>
+      </div>
+      <div class="content-card">
+        <div class="content-card-tag" style="color:#f87171">March — Immediate</div>
+        <div class="content-card-title">Blog: "How Much Does Roof Replacement Cost in Cincinnati? (2026)"</div>
+        <div class="content-card-body">Target: "how much does roof replacement cost" (9,900/mo). 1,500+ words. Price table by material type, cost factors, Cincinnati-specific ranges, financing section, CTA for free estimate. This single post could generate 100–300 visits/month.</div>
+        <div class="content-card-meta"><span class="badge badge-red">Highest ROI</span><span class="badge badge-amber">9,900 vol/mo</span></div>
+      </div>
+      <div class="content-card">
+        <div class="content-card-tag" style="color:#fb923c">March — Week 4</div>
+        <div class="content-card-title">Blog: "7 Signs You Need a New Roof (Cincinnati Homeowner's Guide)"</div>
+        <div class="content-card-body">Target: "signs you need a new roof" (880/mo). List format with photos. Link to /roof-replacement and /roof-inspections internally. Add FAQPage schema for People Also Ask capture.</div>
+        <div class="content-card-meta"><span class="badge badge-orange">High</span><span class="badge badge-amber">880 vol/mo</span></div>
+      </div>
+      <div class="content-card">
+        <div class="content-card-tag" style="color:#fb923c">April</div>
+        <div class="content-card-title">Blog: "How Long Does a Roof Last?" + 4 Location Pages</div>
+        <div class="content-card-body">Blog targets "how long does a roof last" (1,200/mo). Location pages: Mason, Anderson Township, Milford, Fairfield. Each 600–800 words with locally unique content (neighborhoods, project mentions, local FAQ).</div>
+        <div class="content-card-meta"><span class="badge badge-orange">High</span><span class="badge badge-amber">1,200 vol/mo blog</span></div>
+      </div>
+      <div class="content-card">
+        <div class="content-card-tag" style="color:var(--amber)">April–May</div>
+        <div class="content-card-title">Blog: "GAF vs Owens Corning Shingles for Ohio Homes"</div>
+        <div class="content-card-body">Showcase expertise and the Owens Corning Platinum Preferred status. Homeowners searching this are high-intent buyers about to make a decision. You're uniquely qualified to answer this as a Platinum Preferred contractor.</div>
+        <div class="content-card-meta"><span class="badge badge-amber">Differentiator</span></div>
+      </div>
+      <div class="content-card">
+        <div class="content-card-tag" style="color:var(--amber)">May</div>
+        <div class="content-card-title">Blog: "Does Homeowners Insurance Cover Roof Replacement?"</div>
+        <div class="content-card-body">Target: 1,900 searches/month. Storm damage + insurance = core business. Position as the expert guide for this question. Links to /storm-damage-roofing. Include state-specific Ohio insurance regulations.</div>
+        <div class="content-card-meta"><span class="badge badge-amber">High</span><span class="badge badge-amber">1,900 vol/mo</span></div>
+      </div>
+    </div>
+
+    <div class="callout callout-amber">
+      <div class="callout-title">Service Page Rewrite Template (For Every Service Page)</div>
+      <div class="callout-body">
+        1. H1 with primary keyword near front · 2. Trust bar (years in biz, reviews, certs) · 3. What is [service] &amp; when do you need it (200 words) · 4. Our 5-step process (300 words with specifics) · 5. Materials/options with Owens Corning recommendation (200 words) · 6. Case study — real local project (200 words, anonymized address OK) · 7. Cost/timeline transparency (150 words) · 8. FAQ section with FAQPage schema (5–8 questions) · 9. 2–3 local customer testimonials · 10. CTA with phone number
+      </div>
+    </div>
+  </div>
+  <div class="slide-pg">10 / 12</div>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     SLIDE 11 — ROADMAP
+════════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-tag"><span>11</span> — Implementation</div>
+    <div class="slide-title">90-Day Implementation Roadmap</div>
+    <div class="slide-subtitle">22–28 hours total investment · 6–8× traffic growth · Tasks prioritized by impact-to-effort ratio</div>
+
+    <div class="roadmap-grid" style="margin-bottom:20px;">
+      <div class="phase ph1">
+        <div class="phase-num">Phase 1</div>
+        <div class="phase-title">Week 1</div>
+        <div class="phase-time">8–10 hours total</div>
+        <div class="phase-result">Expected: +50% traffic</div>
+        <ul class="phase-tasks">
+          <li><span class="pt-dot">[ ]</span> Fix duplicate OG meta tags on homepage<span class="pt-time">30 min</span></li>
+          <li><span class="pt-dot">[ ]</span> Add lazy loading to 45 images<span class="pt-time">2–3 hrs</span></li>
+          <li><span class="pt-dot">[ ]</span> Add async/defer to 6 blocking scripts<span class="pt-time">1–2 hrs</span></li>
+          <li><span class="pt-dot">[ ]</span> Write unique meta descriptions (21 pages — drafts ready)<span class="pt-time">1.5 hrs</span></li>
+          <li><span class="pt-dot">[ ]</span> Add image dimensions (prevent CLS)<span class="pt-time">30–45 min</span></li>
+          <li><span class="pt-dot">[ ]</span> Fix NAP: audit 20 directories for old Morrow address<span class="pt-time">1 hr</span></li>
+          <li><span class="pt-dot">[ ]</span> Fix duplicate URLs (canonical tags or 301 redirects)<span class="pt-time">1 hr</span></li>
+          <li><span class="pt-dot">[ ]</span> Add AI crawler rules to robots.txt<span class="pt-time">30 min</span></li>
+          <li><span class="pt-dot">[ ]</span> Add lastmod to sitemap, remove changefreq<span class="pt-time">30 min</span></li>
+          <li><span class="pt-dot">[ ]</span> Add security headers via Cloudflare<span class="pt-time">30 min</span></li>
+        </ul>
+      </div>
+      <div class="phase ph2">
+        <div class="phase-num">Phase 2</div>
+        <div class="phase-title">Weeks 2–4</div>
+        <div class="phase-time">6–8 hrs + content writing</div>
+        <div class="phase-result">Expected: +25–30% more</div>
+        <ul class="phase-tasks">
+          <li><span class="pt-dot">[ ]</span> Rewrite /emergency-roof-repair (700+ words, FAQ, new title/meta)</li>
+          <li><span class="pt-dot">[ ]</span> Rewrite /roof-repair (800+ words + case study)</li>
+          <li><span class="pt-dot">[ ]</span> Rewrite /roof-replacement (1,000+ words)</li>
+          <li><span class="pt-dot">[ ]</span> Add FAQPage schema to all service pages<span class="pt-time">2 hrs</span></li>
+          <li><span class="pt-dot">[ ]</span> Add Review schema to top 5 service pages<span class="pt-time">2 hrs</span></li>
+          <li><span class="pt-dot">[ ]</span> Expand top 3 location pages (Blue Ash, Cincinnati, Milford)</li>
+          <li><span class="pt-dot">[ ]</span> Publish blog: Roof Replacement Cost Guide 2026</li>
+          <li><span class="pt-dot">[ ]</span> Publish blog: 7 Signs You Need a New Roof</li>
+        </ul>
+      </div>
+      <div class="phase ph3">
+        <div class="phase-num">Phase 3</div>
+        <div class="phase-title">Weeks 5–12</div>
+        <div class="phase-time">Ongoing — compound growth</div>
+        <div class="phase-result">Expected: 6–8× total</div>
+        <ul class="phase-tasks">
+          <li><span class="pt-dot">[ ]</span> 2 blog posts/month (informational keywords)</li>
+          <li><span class="pt-dot">[ ]</span> 4 new location pages/month (12 missing cities)</li>
+          <li><span class="pt-dot">[ ]</span> Monitor Core Web Vitals weekly in GSC</li>
+          <li><span class="pt-dot">[ ]</span> GBP posting cadence: 2× per week</li>
+          <li><span class="pt-dot">[ ]</span> Build citations — fix remaining NAP inconsistencies</li>
+          <li><span class="pt-dot">[ ]</span> Create project gallery page with ImageObject schema</li>
+          <li><span class="pt-dot">[ ]</span> Add team bios with credentials to /team page</li>
+          <li><span class="pt-dot">[ ]</span> Expand BreadcrumbList to all service/location pages</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout callout-amber">
+      <div class="callout-title">What Your Agency Should Already Have Done (Based on 3 Months, $12K)</div>
+      <div class="callout-body">❌ Fix duplicate URLs/canonicals (still in GSC) &nbsp;|&nbsp; ❌ Unique title tags (still duplicated) &nbsp;|&nbsp; ❌ Content on /emergency-roof-repair (still pos 36) &nbsp;|&nbsp; ❌ Expand Blue Ash location page (still pos 21) &nbsp;|&nbsp; ❌ Internal linking strategy (no evidence) &nbsp;|&nbsp; ❌ Any blog content (zero posts in GSC)</div>
+    </div>
+  </div>
+  <div class="slide-pg">11 / 12</div>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     SLIDE 12 — REVENUE IMPACT
+════════════════════════════════════════ -->
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-tag"><span>12</span> — Business Impact</div>
+    <div class="slide-title">Revenue Opportunity</div>
+    <div class="slide-subtitle">What 6–8× organic traffic means in actual dollars — based on $15K average project value</div>
+
+    <div class="funnel-grid" style="margin-bottom:20px;">
+      <div class="funnel-col before">
+        <div class="funnel-label">Current State (Today)</div>
+        <div class="funnel-row"><div class="funnel-step">Monthly impressions</div><div class="funnel-val" style="color:var(--text-muted)">~8,000</div></div>
+        <div class="funnel-row"><div class="funnel-step">Monthly clicks (0.6% CTR)</div><div class="funnel-val" style="color:#f87171">~50</div></div>
+        <div class="funnel-row"><div class="funnel-step">Leads (10% conv rate)</div><div class="funnel-val" style="color:#f87171">~5</div></div>
+        <div class="funnel-row"><div class="funnel-step">Projects (30% close rate)</div><div class="funnel-val" style="color:#f87171">~1–2</div></div>
+        <div class="funnel-total">~$15–30K/mo from organic</div>
+      </div>
+      <div class="funnel-divider">→</div>
+      <div class="funnel-col after">
+        <div class="funnel-label">After Optimization (90 Days)</div>
+        <div class="funnel-row"><div class="funnel-step">Monthly impressions</div><div class="funnel-val" style="color:#4ade80">8,000+ (growing)</div></div>
+        <div class="funnel-row"><div class="funnel-step">Monthly clicks (3–5% CTR)</div><div class="funnel-val" style="color:#4ade80">300–400</div></div>
+        <div class="funnel-row"><div class="funnel-step">Leads (10% conv rate)</div><div class="funnel-val" style="color:#4ade80">30–40</div></div>
+        <div class="funnel-row"><div class="funnel-step">Projects (30% close rate)</div><div class="funnel-val" style="color:#4ade80">10–12</div></div>
+        <div class="funnel-total">~$150–180K/mo from organic</div>
+      </div>
+    </div>
+
+    <div class="three-col" style="margin-bottom:20px;">
+      <div class="stat-block">
+        <div class="stat-label">Total Investment (Q1)</div>
+        <div class="stat-val" style="color:var(--amber)">22–28</div>
+        <div class="stat-sub">hours of development &amp; content work</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-label">Incremental Revenue</div>
+        <div class="stat-val" style="color:#4ade80">$120–150K</div>
+        <div class="stat-sub">expected additional annual organic revenue</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-label">Opportunity Gap</div>
+        <div class="stat-val" style="color:#f87171">6–8×</div>
+        <div class="stat-sub">current traffic vs. achievable within 90 days</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="callout callout-amber">
+        <div class="callout-title">30-Day Targets</div>
+        <div class="callout-body">LCP &lt;3.0s · INP &lt;250ms · All critical issues fixed · Service pages expanded to ≥800 words · Unique meta descriptions live · NAP fixed across directories</div>
+      </div>
+      <div class="callout callout-green">
+        <div class="callout-title">90-Day Targets</div>
+        <div class="callout-body">LCP &lt;2.5s · INP &lt;200ms · CLS &lt;0.1 · Average position: 12–15 (down from 28–37) · 300–400 organic clicks/month · Top 5 for Loveland + Blue Ash keywords</div>
+      </div>
+    </div>
+
+    <div style="margin-top:20px; padding:20px 24px; border:1px solid rgba(245,158,11,0.3); background:rgba(245,158,11,0.05);">
+      <div style="font-family:var(--font-head);font-size:18px;font-weight:800;color:var(--amber);margin-bottom:6px;">The Bottom Line</div>
+      <div style="font-size:14px;color:var(--text-dim);line-height:1.7;">
+        The site has a <strong style="color:#fff">strong foundation</strong> — excellent schema, good reviews, solid URL structure. The problems are fixable and well-understood. The /ice-dam-removal page <strong style="color:#fff">proves the strategy works</strong> when executed correctly.<br><br>
+        The question is whether your current SEO agency has a plan to execute these specific fixes — and whether they've explained why none of them have been done in the 3 months you've been paying $4,000/month.
+      </div>
+    </div>
+  </div>
+  <div class="slide-pg">12 / 12</div>
+</div>
+
+</div><!-- /slides -->
+
+<script>
+// Animate score counters
+function counter(el, target, dur) {
+  let s = 0, step = target / (dur / 16);
+  const t = setInterval(() => {
+    s = Math.min(s + step, target);
+    el.textContent = Math.floor(s);
+    if (s >= target) clearInterval(t);
+  }, 16);
+}
+
+// Intersection observer for score cards and CWV bars
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const n = e.target.querySelector('[data-target]');
+    if (n && !n.dataset.done) { n.dataset.done = '1'; counter(n, +n.dataset.target, 1200); }
+    const b = e.target.querySelector('.sc-bar-fill[data-width]');
+    if (b && !b.dataset.done) { b.dataset.done='1'; setTimeout(()=>{ b.style.width = b.dataset.width+'%'; },100); }
+    const c = e.target.querySelector('.cwv-fill[data-width]');
+    if (c && !c.dataset.done) { c.dataset.done='1'; setTimeout(()=>{ c.style.width = c.dataset.width+'%'; },100); }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.score-card, .cwv-card').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
